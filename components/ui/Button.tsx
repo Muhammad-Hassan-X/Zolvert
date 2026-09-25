@@ -1,8 +1,4 @@
-import type {
-  AnchorHTMLAttributes,
-  ButtonHTMLAttributes,
-  ReactNode,
-} from "react";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 type Variant = "primary" | "secondary" | "ghost";
@@ -23,38 +19,36 @@ const sizeClasses: Record<Size, string> = {
   sm: "h-9 px-4",
 };
 
-type CommonProps = {
+type SharedProps = {
   variant?: Variant;
   size?: Size;
   className?: string;
   children: ReactNode;
 };
 
-type AnchorButtonProps = CommonProps &
+type AnchorProps = SharedProps &
   Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "className"> & { href: string };
 
-type NativeButtonProps = CommonProps &
+type NativeProps = SharedProps &
   Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className">;
 
-export function Button(props: AnchorButtonProps | NativeButtonProps) {
-  const { variant = "primary", size = "md", className, children, ...rest } = props as CommonProps & Record<string, unknown>;
+type MergedProps = AnchorProps & NativeProps;
+
+export function Button(props: AnchorProps | NativeProps) {
+  const { variant = "primary", size = "md", className, children, href, ...rest } = props as MergedProps;
   const classes = cn(baseClasses, variantClasses[variant], sizeClasses[size], className);
 
-  if ("href" in props) {
-    const { href, ...anchorRest } = props as AnchorButtonProps;
+  if (href) {
     return (
-      <a href={href} className={classes} {...(anchorRest as AnchorHTMLAttributes<HTMLAnchorElement>)}>
+      <a href={href} className={classes} {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}>
         {children}
       </a>
     );
   }
 
-  const buttonRest = rest as NonNullable<InteractiveRest>;
   return (
-    <button className={classes} {...(buttonRest as ButtonHTMLAttributes<HTMLButtonElement>)}>
+    <button className={classes} {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}>
       {children}
     </button>
   );
 }
-
-type InteractiveRest = ButtonHTMLAttributes<HTMLButtonElement> & { children?: ReactNode };
