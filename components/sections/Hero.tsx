@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { BadgePill } from "@/components/ui/BadgePill";
 import { Container } from "@/components/ui/Container";
 import { HeroVisual } from "@/components/sections/HeroVisual";
+import { Reveal } from "@/components/ui/Reveal";
 
 const pipelineStages = [
   { label: "New inbound", count: 42, width: "w-[88%]", tone: "bg-surface-strong" },
@@ -13,9 +14,10 @@ const pipelineStages = [
 export function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-hairline-soft bg-canvas">
-      <Container className="grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-12 lg:gap-4 lg:py-24">
+      <Container className="grid items-center gap-12 pb-16 pt-12 sm:pb-24 sm:pt-14 lg:grid-cols-12 lg:gap-4 lg:pb-24 lg:pt-16">
         <div className="lg:col-span-7">
-          <div className="flex flex-col items-start gap-6">
+          <Reveal>
+            <div className="flex flex-col items-start gap-6">
             <BadgePill tone="emerald">
               <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
               B2B growth partner
@@ -42,10 +44,12 @@ export function Hero() {
                 No headcount required
               </span>
             </div>
-          </div>
+            </div>
+          </Reveal>
         </div>
 
         <div className="relative lg:col-span-5">
+          <Reveal delay={150} className="h-full">
           <div className="pointer-events-none absolute -inset-x-4 -top-10 -bottom-8 sm:-inset-x-6 lg:-inset-x-10">
             <HeroVisual />
           </div>
@@ -89,6 +93,7 @@ export function Hero() {
               </p>
             </div>
           </div>
+          </Reveal>
         </div>
       </Container>
     </section>

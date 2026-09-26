@@ -53,3 +53,35 @@
     outline-offset: 2px;
   }
 }
+
+@keyframes zolvert-logo-mark {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zolvert-logo-letter {
+  0% {
+    transform: translateY(0.6em);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-mark {
+      animation: zolvert-logo-mark 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 80ms backwards;
+    }
+
+    .logo-letter {
+      animation: zolvert-logo-letter 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+  }
+}

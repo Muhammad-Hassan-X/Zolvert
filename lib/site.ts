@@ -12,6 +12,8 @@ export const site = {
     { label: "Results", href: "#results" },
     { label: "Clients", href: "#clients" },
     { label: "Capabilities", href: "#capabilities" },
+    { label: "Packages", href: "#packages" },
+    { label: "FAQ", href: "#faq" },
   ],
   cta: {
     primary: { label: "Book a call", href: "#book-a-call" },
@@ -144,6 +146,60 @@ export const capabilities = [
   },
 ] as const;
 
+export const packages = [
+  {
+    name: "Performance",
+    tagline: "Test our model — without paying a management fee upfront.",
+    price: "€0 upfront",
+    priceNote: "You only cover the advertising budget",
+    blurb:
+      "Get started with a live client acquisition campaign. Evaluate the quality of the leads and opportunities we generate before committing to a larger setup.",
+    features: [
+      "Client acquisition campaign setup",
+      "Meta Ads lead generation",
+      "Campaign management & optimization",
+      "Weekly performance reporting",
+    ],
+    cta: { label: "Start with Performance", href: "#book-a-call" },
+    featured: false,
+  },
+  {
+    name: "Growth",
+    tagline: "A consistent lead-generation engine, month after month.",
+    price: "€1,900/mo",
+    priceNote: "Plus advertising budget",
+    blurb:
+      "A managed growth system that compounds: paid acquisition, nurture flows, and pipeline reporting wired together and optimized every week.",
+    features: [
+      "Everything in Performance",
+      "Landing pages & offers that convert",
+      "Email & CRM automation",
+      "Lead qualification & routing",
+      "Monthly strategy call",
+      "Dedicated growth manager",
+    ],
+    cta: { label: "Build Your Engine", href: "#book-a-call" },
+    featured: true,
+  },
+  {
+    name: "Scale",
+    tagline: "We build the complete system for you — and hand over the keys.",
+    price: "Custom",
+    priceNote: "Tailored to your stack & goals",
+    blurb:
+      "The full Zolvert operating system: inbound + outbound acquisition, AI automation, and a CRM your team actually runs — built and trained for you.",
+    features: [
+      "Everything in Growth",
+      "AI qualification & follow-up automation",
+      "Full CRM & pipeline build-out",
+      "Sales team training & playbooks",
+      "Quarterly growth reviews",
+    ],
+    cta: { label: "Talk to Us", href: "#book-a-call" },
+    featured: false,
+  },
+] as const;
+
 export const integrations = [
   "HubSpot",
   "Salesforce",
@@ -158,6 +214,56 @@ export const integrations = [
 export const clientWordmarks = ["ARCADIA", "northbeam", "CIRCA", "vela.", "HARBORLINE"] as const;
 
 export const testimonialsRating = 5;
+
+export const caseStudies = [
+  {
+    company: "ARCADIA",
+    industry: "B2B SaaS · Sales intelligence",
+    metricValue: "×5",
+    metricLabel: "booked meetings per month",
+    summary:
+      "Cold outreach produced a handful of meetings a month and zero predictability. Zolvert rebuilt the offer, sequencing, and lead routing around their demo — 12 qualified meetings booked in month one, then held steady.",
+    quote:
+      "We finally have a pipeline we can plan against. Zolvert turned outreach from a chore into our most predictable revenue channel.",
+  },
+  {
+    company: "Northbeam",
+    industry: "Boutique consulting · Strategy",
+    metricValue: "€240k",
+    metricLabel: "pipeline value in 90 days",
+    summary:
+      "A consulting firm selling €30k+ engagements had no repeatable acquisition system. We wired inbound qualification, AI follow-up, and CRM automation so every enquiry got a response in minutes — and partners only touched qualified work.",
+    quote:
+      "The AI follow-up is relentless in the best way. Deals that used to go silent now come back to life on their own.",
+  },
+] as const;
+
+export const faqs = [
+  {
+    q: "How fast will we see results?",
+    a: "Most accounts have live campaigns within 2–3 weeks of kickoff. The first qualified calls usually book in the first 30 days; compounding results arrive from month two or three onward.",
+  },
+  {
+    q: "What does it cost?",
+    a: "There are two real costs: the engagement fee (see Packages) and the advertising budget, which you control and pay directly to the platforms. Meta Ads is where we start; there is never a hidden markup on media.",
+  },
+  {
+    q: "Do you work with our existing tools and CRM?",
+    a: "Yes. We build inside HubSpot, Salesforce, Pipedrive, and most modern stacks. If your CRM is being ignored, we clean it up and make it the system of record — or recommend a simpler alternative.",
+  },
+  {
+    q: "What do you need from us to get started?",
+    a: "One hour to map your offer, buyers, and current pipeline, plus access to your platforms. Strategy, creative, copy, and automation are all handled by us — you stay focused on selling.",
+  },
+  {
+    q: "Who owns the accounts, data, and campaigns?",
+    a: "You do, always. Accounts, ads, and automations live under your business. We hand over a documented system you can run yourself, and training to keep it that way.",
+  },
+  {
+    q: "Is there a long-term contract?",
+    a: "No. Every engagement runs month-to-month after the first setup period, because we only keep clients whose system is producing. If the numbers are not there, cancel with 30 days notice.",
+  },
+] as const;
 
 export const footer = {
   columns: [
@@ -176,6 +282,7 @@ export const footer = {
         { label: "About", href: "#" },
         { label: "Clients", href: "#clients" },
         { label: "Contact", href: "#book-a-call" },
+        { label: "Imprint", href: "/imprint" },
       ],
     },
     {
@@ -183,8 +290,10 @@ export const footer = {
       links: [
         { label: "How it works", href: "#how-it-works" },
         { label: "Results", href: "#results" },
-        { label: "Privacy policy", href: "#" },
-        { label: "Terms of service", href: "#" },
+        { label: "Case studies", href: "#case-studies" },
+        { label: "FAQ", href: "#faq" },
+        { label: "Privacy policy", href: "/privacy" },
+        { label: "Terms of service", href: "/terms" },
       ],
     },
   ],

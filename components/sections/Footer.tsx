@@ -9,7 +9,7 @@ export function Footer() {
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div className="flex flex-col items-start gap-4">
-            <Logo tone="light" />
+            <Logo tone="light" animated={false} />
             <p className="max-w-xs text-sm leading-relaxed">
               {site.tagline}. Built to fill pipelines with qualified conversations — not metrics
               that just look good in a deck.
