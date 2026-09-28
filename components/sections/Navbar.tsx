@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/Button";
@@ -10,6 +11,7 @@ import { Icon } from "@/components/ui/icons";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!open) return;
@@ -28,7 +30,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-hairline-soft bg-canvas/95 backdrop-blur supports-[backdrop-filter]:bg-canvas/90">
       <Container className="flex h-16 items-center justify-between gap-4">
         <a
-          href="#top"
+          href={pathname === "/" ? "#top" : "/"}
           className="rounded-md"
           aria-label={`${site.name} — home`}
           onClick={() => setOpen(false)}

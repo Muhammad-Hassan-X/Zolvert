@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site, footer, social } from "@/lib/site";
 import type { IconName } from "@/components/ui/icons";
 import { Icon } from "@/components/ui/icons";
@@ -9,7 +10,13 @@ export function Footer() {
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div className="flex flex-col items-start gap-4">
-            <Logo tone="light" />
+            <Link
+              href="/"
+              className="rounded-md"
+              aria-label={`${site.name} — home`}
+            >
+              <Logo tone="light" animated={false} />
+            </Link>
             <p className="max-w-xs text-sm leading-relaxed">
               {site.tagline}. Built to fill pipelines with qualified conversations — not metrics
               that just look good in a deck.
@@ -45,7 +52,7 @@ export function Footer() {
           <p className="text-sm">
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
-          <ul className="flex items-center gap-4">
+          <ul className="flex flex-wrap items-center justify-center gap-2 sm:justify-end sm:gap-3">
             {social.map((item) => (
               <li key={item.label}>
                 <a
@@ -53,7 +60,8 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={item.label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-dark-soft transition-colors hover:bg-surface-dark-elevated hover:text-on-dark"
+                  style={{ color: item.color }}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full transition-[filter,background-color] hover:bg-surface-dark-elevated hover:brightness-125"
                 >
                   <Icon name={item.icon as IconName} className="h-[18px] w-[18px]" />
                 </a>
