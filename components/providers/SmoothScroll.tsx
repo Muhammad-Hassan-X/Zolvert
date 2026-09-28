@@ -16,8 +16,6 @@ export function SmoothScroll() {
       respectReducedMotion: true,
     });
 
-    document.documentElement.style.scrollBehavior = "auto";
-
     const onClick = (event: MouseEvent) => {
       const anchor = (event.target as HTMLElement | null)?.closest?.(
         'a[href^="#"]'

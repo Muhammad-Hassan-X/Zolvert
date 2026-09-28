@@ -12,11 +12,17 @@ cal("ui", { hideEventTypeDetails: false, layout: "column_view", theme: "light" }
   }, []);
 
   return (
-    <Cal
-      namespace="meet-the-founder"
-      calLink="zolvert/meet-the-founder"
-      style={{ width: "100%", height: "100%", overflow: "auto" }}
-      config={{ layout: "column_view", useSlotsViewOnSmallScreen: "true", theme: "light" }}
-    />
+    <div
+      data-lenis-prevent
+      className="h-full w-full overflow-y-auto overscroll-contain"
+    >
+      <Cal
+        namespace="meet-the-founder"
+        calLink="zolvert/meet-the-founder"
+        data-lenis-allow
+        style={{ width: "100%", minHeight: "100%" }}
+        config={{ layout: "column_view", useSlotsViewOnSmallScreen: "true", theme: "light" }}
+      />
+    </div>
   );
 }

@@ -9,7 +9,7 @@ export function CTABand() {
       id="book-a-call"
       className="flex min-h-[calc(100svh-4rem)] flex-col border-t border-hairline-soft bg-canvas"
     >
-      <Container className="flex w-full flex-1 flex-col py-10 sm:py-12">
+      <Container className="flex w-full flex-1 flex-col justify-between py-10 sm:py-12">
         <Reveal>
         <div className="mx-auto w-full max-w-2xl text-center">
           <h2 className="text-3xl font-semibold leading-tight tracking-[-0.015em] text-ink sm:text-4xl">
@@ -31,7 +31,10 @@ export function CTABand() {
         </div>
         </Reveal>
 
-        <div className="mx-auto mt-8 min-h-0 w-full max-w-3xl flex-1 overflow-hidden rounded-lg border border-hairline bg-canvas shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
+        <div
+          data-lenis-prevent
+          className="mx-auto mt-8 h-[560px] w-full max-w-3xl overflow-hidden rounded-lg border border-hairline bg-canvas shadow-[0_4px_12px_rgba(0,0,0,0.08)] sm:h-[640px] lg:h-[720px]"
+        >
           <BookingEmbed />
         </div>
 
