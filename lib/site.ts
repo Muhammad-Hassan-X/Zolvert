@@ -2,7 +2,7 @@ export const site = {
   name: "Zolvert",
   domain: "zolvert.com",
   url: "https://zolvert.com",
-  email: "hello@zolvert.com",
+  email: "contact@zolvert.com",
   tagline: "B2B lead generation & AI automation",
   description:
     "Zolvert builds the lead generation, booking, and AI automation systems that help B2B companies fill their pipeline, shorten the sales cycle, and grow revenue without adding headcount.",
@@ -282,7 +282,6 @@ export const footer = {
         { label: "About", href: "#" },
         { label: "Clients", href: "#clients" },
         { label: "Contact", href: "#book-a-call" },
-        { label: "Imprint", href: "/imprint" },
       ],
     },
     {
@@ -300,6 +299,11 @@ export const footer = {
 } as const;
 
 export const social = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/zolvert", icon: "linkedin" },
-  { label: "X (Twitter)", href: "https://x.com/zolvert", icon: "x" },
+  { label: "YouTube", href: "https://www.youtube.com/@zolvertofficial", icon: "youtube", color: "#FF0000" },
+  { label: "Facebook", href: "https://facebook.com/zolvert.official", icon: "facebook", color: "#0866FF" },
+  { label: "Instagram", href: "https://www.instagram.com/zolvert.official/", icon: "instagram", color: "#FF0069" },
+  { label: "X (Twitter)", href: "https://x.com/zolvertofficial", icon: "x", color: "#FFFFFF" },
+  { label: "Pinterest", href: "https://www.pinterest.com/zolvertofficial/", icon: "pinterest", color: "#BD081C" },
+  { label: "TikTok", href: "https://www.tiktok.com/@zolvertofficial", icon: "tiktok", color: "#FFFFFF" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/zolvert/", icon: "linkedin", color: "#0A66C2" },
 ] as const;
