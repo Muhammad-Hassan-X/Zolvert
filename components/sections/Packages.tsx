@@ -75,7 +75,7 @@ export function Packages() {
                 <div className="mt-8 flex flex-1 items-end">
                   <Button
                     href={pkg.cta.href}
-                    className={pkg.featured ? "w-full bg-canvas text-ink hover:bg-surface-soft" : "w-full"}
+                    className={pkg.featured ? "w-full bg-canvas text-ink hover:bg-surface-soft hover:text-ink" : "w-full"}
                   >
                     {pkg.cta.label}
                   </Button>
