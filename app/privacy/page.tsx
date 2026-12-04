@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { LegalShell, LegalSection, LegalParagraph, LegalList } from "@/components/LegalShell";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/privacy",
   title: "Privacy Policy",
-  description: `How ${site.name} collects, uses, and protects your personal data.`,
-};
+  description: `How ${site.name} collects, uses, and protects your personal data when you visit the website, enquire about our services or book a call.`,
+});
 
 export default function PrivacyPage() {
   return (

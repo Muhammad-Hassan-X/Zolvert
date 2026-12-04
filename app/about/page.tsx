@@ -1,18 +1,35 @@
 import type { Metadata } from "next";
-import { deliveryPromise, founder, pillars, site } from "@/lib/site";
+import { deliveryPromise, founder, site, timeline } from "@/lib/site";
+import { faqJsonLd, LOGO_URL, pageMetadata, SAME_AS } from "@/lib/seo";
 import { jsonLdScript } from "@/lib/jsonld";
+import { FaqList, ServiceLinks, StepList } from "@/components/pages/blocks";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionLabel } from "@/components/ui/Section";
 import { FounderPhoto } from "@/components/ui/FounderPhoto";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMetadata({
+  path: "/about",
+  title: "About Zolvert — B2B Lead Generation & Automation Agency",
+  absoluteTitle: true,
   description: `Why ${site.name} builds complete lead generation and automation systems instead of isolated workflows, and who builds them.`,
-  alternates: { canonical: "/about" },
-  openGraph: { url: `${site.url}/about`, title: `About — ${site.name}` },
-};
+});
+
+const faqs = [
+  {
+    q: "Who will we work with?",
+    a: "The founder. Every engagement is scoped, built and reviewed with the founder directly, with no hand-off to a junior team you never meet.",
+  },
+  {
+    q: "What kind of companies does Zolvert work with?",
+    a: "B2B companies with a considered sale, such as software, consulting and professional services, where one new client is worth enough to justify a proper acquisition system.",
+  },
+  {
+    q: "What happens if we stop working together?",
+    a: "You keep everything. Accounts, ads, automations and data live in your business, and the system is documented so your team can run it.",
+  },
+];
 
 const principles = [
   {
@@ -37,7 +54,7 @@ const personJsonLd = {
     "@type": "Person",
     name: founder.name,
     jobTitle: founder.role,
-    worksFor: { "@type": "Organization", name: site.name, url: site.url },
+    worksFor: { "@type": "Organization", name: site.name, url: site.url, logo: LOGO_URL, sameAs: SAME_AS },
     sameAs: [founder.linkedin],
   },
 };
@@ -46,6 +63,7 @@ export default function AboutPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(personJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(faqJsonLd(faqs)) }} />
 
       <section className="bg-canvas">
         <Container className="grid grid-cols-12 gap-x-6 gap-y-12 pb-[72px] pt-12 lg:pb-28 lg:pt-20">
@@ -95,25 +113,40 @@ export default function AboutPage() {
         </ol>
       </Section>
 
-      <Section tone="paper" aria-labelledby="what-title">
-        <SectionLabel number="02">What we build</SectionLabel>
-        <h2 id="what-title" className="display mt-5 max-w-3xl text-balance text-[2.25rem] text-ink sm:text-5xl">
+      <Section tone="paper" aria-labelledby="engagement-title">
+        <SectionLabel number="02">How an engagement runs</SectionLabel>
+        <h2 id="engagement-title" className="display mt-5 max-w-3xl text-balance text-[2.25rem] text-ink sm:text-5xl">
           {deliveryPromise}.
         </h2>
-        <ul className="mt-12 border-t border-ink">
-          {pillars.map((p) => (
-            <li key={p.slug} className="border-b border-hairline">
-              <a href={`/services/${p.slug}`} className="group grid grid-cols-12 items-baseline gap-x-6 gap-y-1 py-6">
-                <span className="display col-span-12 text-[24px] text-ink group-hover:underline sm:col-span-5">{p.name}</span>
-                <span className="col-span-12 text-muted sm:col-span-6">{p.outcome}</span>
-                <Icon name="arrow-right" className="col-span-1 hidden h-4 w-4 justify-self-end text-ink sm:block" />
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-12">
+        <StepList steps={timeline.map((t) => ({ title: `${t.when}: ${t.title}`, body: t.zolvert }))} />
+      </Section>
+
+      <Section tone="white" aria-labelledby="about-faq-title">
+        <div className="grid grid-cols-12 gap-x-6 gap-y-10">
+          <div className="col-span-12 lg:col-span-4">
+            <SectionLabel number="03">FAQ</SectionLabel>
+            <h2 id="about-faq-title" className="display mt-5 text-balance text-[2.25rem] text-ink sm:text-5xl">
+              Working with Zolvert.
+            </h2>
+          </div>
+          <div className="col-span-12 lg:col-span-7 lg:col-start-6">
+            <FaqList faqs={faqs} />
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="paper" aria-labelledby="what-title">
+        <SectionLabel number="04">What we build</SectionLabel>
+        <h2 id="what-title" className="display mt-5 max-w-3xl text-balance text-[2.25rem] text-ink sm:text-5xl">
+          Services
+        </h2>
+        <ServiceLinks />
+        <div className="mt-12 flex flex-wrap gap-3">
           <Button href="/#book-a-call" size="lg">
             {site.cta.primary.label}
+          </Button>
+          <Button href="/contact" variant="secondary" size="lg">
+            Contact
           </Button>
         </div>
       </Section>

@@ -1,4 +1,5 @@
-import { deliveryPromise, faqs, founder, packages, pillars, site } from "@/lib/site";
+import { deliveryPromise, faqs, founder, packages, site } from "@/lib/site";
+import { services } from "@/lib/services";
 import { verified } from "@/content/proof";
 
 export const dynamic = "force-static";
@@ -14,7 +15,7 @@ export function GET() {
     "",
     "## Services",
     "",
-    ...pillars.map((p) => `- [${p.name}](${site.url}/services/${p.slug}): ${p.outcome} ${p.summary}`),
+    ...services.map((s) => `- [${s.label}](${site.url}/services/${s.slug}): ${s.outcome} ${s.description}`),
     "",
     "## Pricing",
     "",
@@ -27,7 +28,9 @@ export function GET() {
     "## Key pages",
     "",
     `- [Home](${site.url}/)`,
+    `- [Services](${site.url}/services)`,
     `- [About](${site.url}/about)`,
+    `- [Contact](${site.url}/contact)`,
     `- [Book a call](${site.url}/#book-a-call)`,
     "",
     "## FAQ",

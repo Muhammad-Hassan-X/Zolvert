@@ -31,7 +31,7 @@ export function Logo({
       >
         <Image
           src={tone === "dark" ? "/zolvert-mark.png" : "/zolvert-mark-white.png"}
-          alt=""
+          alt="Zolvert logo"
           width={28}
           height={28}
           className="h-7 w-7"

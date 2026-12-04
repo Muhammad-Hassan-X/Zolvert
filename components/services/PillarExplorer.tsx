@@ -67,7 +67,7 @@ export function PillarExplorer({ pillars }: { pillars: Pillar[] }) {
                 <div className="col-span-12 sm:col-span-10">
                   <h3 className="display text-[28px] text-ink lg:text-[34px]">
                     <a
-                      href={`/services/${pillar.slug}`}
+                      href={pillar.href}
                       className="inline-flex min-h-11 items-center underline-offset-[6px] decoration-1 hover:underline focus-visible:underline"
                     >
                       {pillar.name}
@@ -86,6 +86,20 @@ export function PillarExplorer({ pillars }: { pillars: Pillar[] }) {
                     <span className="text-muted">Timeframe · </span>
                     {pillar.timeframe}
                   </p>
+                  <ul className="mt-3 flex flex-wrap gap-x-5 text-[15px]">
+                    {[{ label: "Learn more", href: pillar.href }, ...pillar.related].map((link) => (
+                      <li key={link.href}>
+                        <a
+                          href={link.href}
+                          className="inline-flex min-h-11 items-center gap-1.5 text-ink underline decoration-hairline-strong underline-offset-4 hover:decoration-ink"
+                        >
+                          {link.label}
+                          <span aria-hidden="true">→</span>
+                          {link.label === "Learn more" ? <span className="sr-only">: {pillar.name}</span> : null}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                   {/* Mobile: inline diagram. */}
                   <div className="mt-8 max-w-sm lg:hidden" data-active={drawn ? "true" : "false"}>
                     <PillarDiagram kind={pillar.diagram} title={`${pillar.name}: how it connects`} />

@@ -19,6 +19,9 @@ export const site = {
   },
 } as const;
 
+/** Homepage <title>, also the default title for any page that sets none. */
+export const HOME_TITLE = "B2B Lead Generation & AI Sales Automation Agency | Zolvert";
+
 /** The single delivery promise, used everywhere it appears. */
 export const deliveryPromise = "First campaigns live in 2–3 weeks";
 
@@ -59,6 +62,10 @@ export const tools = [
 
 export type Pillar = {
   slug: string;
+  /** The service page this card links to. */
+  href: string;
+  /** Further service pages for this outcome, linked under the card. */
+  related: { label: string; href: string }[];
   name: string;
   outcome: string;
   summary: string;
@@ -70,6 +77,11 @@ export type Pillar = {
 export const pillars: Pillar[] = [
   {
     slug: "lead-generation",
+    href: "/services/b2b-lead-generation",
+    related: [
+      { label: "Cold email outreach", href: "/services/cold-email-outreach" },
+      { label: "Meta ads lead generation", href: "/services/meta-ads-lead-generation" },
+    ],
     name: "Get more leads",
     outcome: "A steady flow of buyers who fit your offer.",
     summary:
@@ -85,6 +97,8 @@ export const pillars: Pillar[] = [
   },
   {
     slug: "ai-qualification-and-booking",
+    href: "/services/ai-automation",
+    related: [],
     name: "Convert more leads",
     outcome: "Every enquiry answered in minutes, not hours.",
     summary:
@@ -100,6 +114,8 @@ export const pillars: Pillar[] = [
   },
   {
     slug: "sales-ops-and-automation",
+    href: "/services/crm-gohighlevel-setup",
+    related: [],
     name: "Run it on autopilot",
     outcome: "A pipeline you can plan against.",
     summary:
@@ -292,10 +308,12 @@ export const footer = {
     {
       title: "Services",
       links: [
-        { label: "Get more leads", href: "/services/lead-generation" },
-        { label: "Convert more leads", href: "/services/ai-qualification-and-booking" },
-        { label: "Run it on autopilot", href: "/services/sales-ops-and-automation" },
-        { label: "Pricing", href: "/#packages" },
+        { label: "B2B lead generation", href: "/services/b2b-lead-generation" },
+        { label: "Cold email outreach", href: "/services/cold-email-outreach" },
+        { label: "AI automation", href: "/services/ai-automation" },
+        { label: "CRM & GoHighLevel setup", href: "/services/crm-gohighlevel-setup" },
+        { label: "Meta ads lead generation", href: "/services/meta-ads-lead-generation" },
+        { label: "All services", href: "/services" },
       ],
     },
     {
@@ -303,7 +321,8 @@ export const footer = {
       links: [
         { label: "About", href: "/about" },
         { label: "Case studies", href: "/case-studies" },
-        { label: "Contact", href: "/#book-a-call" },
+        { label: "Contact", href: "/contact" },
+        { label: "Pricing", href: "/#packages" },
       ],
     },
     {
@@ -319,7 +338,7 @@ export const footer = {
   ],
 } as const;
 
-// TODO(socials): remove any network that isn't actively used.
+/** Official profiles, confirmed by the owner. Also used as the JSON-LD sameAs list. */
 export const social = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/zolvert/", icon: "linkedin" },
   { label: "YouTube", href: "https://www.youtube.com/@zolvertofficial", icon: "youtube" },

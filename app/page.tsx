@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { faqs, founder, pillars, site } from "@/lib/site";
+import { faqs, founder, HOME_TITLE, site } from "@/lib/site";
+import { services } from "@/lib/services";
+import { faqJsonLd, LOGO_URL, pageMetadata, SAME_AS } from "@/lib/seo";
 import { jsonLdScript } from "@/lib/jsonld";
 import { Hero } from "@/components/sections/Hero";
 import { CredibilityStrip } from "@/components/sections/CredibilityStrip";
@@ -12,17 +14,22 @@ import { Packages } from "@/components/sections/Packages";
 import { FAQ } from "@/components/sections/FAQ";
 import { BookCall } from "@/components/sections/BookCall";
 
-export const metadata: Metadata = {
-  title: { absolute: `Zolvert — ${site.tagline}` },
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  title: HOME_TITLE,
+  absoluteTitle: true,
   description: site.description,
-};
+});
 
 const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: site.name,
   url: site.url,
+  logo: LOGO_URL,
+  image: `${site.url}/og.png`,
   email: site.email,
+  sameAs: SAME_AS,
   description: site.description,
   areaServed: "Worldwide",
   founder: {
@@ -34,29 +41,21 @@ const orgJsonLd = {
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Services",
-    itemListElement: pillars.map((p) => ({
+    itemListElement: services.map((s) => ({
       "@type": "Offer",
-      itemOffered: { "@type": "Service", name: p.name, description: p.summary, url: `${site.url}/services/${p.slug}` },
+      itemOffered: { "@type": "Service", name: s.label, description: s.description, url: `${site.url}/services/${s.slug}` },
     })),
   },
 };
 
 // Generated from the same data as the FAQ section, so the two never drift.
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.q,
-    acceptedAnswer: { "@type": "Answer", text: faq.a },
-  })),
-};
+const faqSchema = faqJsonLd(faqs);
 
 export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(orgJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(faqSchema) }} />
       <Hero />
       <CredibilityStrip />
       <Founder />

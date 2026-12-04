@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
-import { site } from "@/lib/site";
+import { HOME_TITLE, site } from "@/lib/site";
+import { OG_IMAGE } from "@/lib/seo";
+import { services } from "@/lib/services";
 import { MOTION_BOOT_SCRIPT } from "@/lib/motion";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
@@ -34,38 +36,34 @@ const geistMono = Geist_Mono({
 });
 
 const visibleNav = site.nav.filter((item) => !linksToHiddenSection(item.href));
+// Only labels and links go to the client, not the page copy.
+const serviceNav = services.map((s) => ({ label: s.label, href: `/services/${s.slug}` }));
 
+/**
+ * Defaults only. No canonical or og:url here: a layout's canonical is inherited by every
+ * page that doesn't set its own, which pointed /privacy and /terms at the homepage.
+ * Each page sets its own through pageMetadata() in lib/seo.ts.
+ */
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(site.url), // https://www.zolvert.com
   title: {
-    default: `Zolvert — ${site.tagline}`,
-    template: "%s — Zolvert",
+    default: HOME_TITLE,
+    template: `%s | ${site.name}`,
   },
   description: site.description,
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
-    url: site.url,
     siteName: site.name,
-    title: `Zolvert — ${site.tagline}`,
+    title: HOME_TITLE,
     description: site.description,
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Zolvert — B2B lead generation and AI automation",
-      },
-    ],
+    images: [OG_IMAGE],
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `Zolvert — ${site.tagline}`,
+    title: HOME_TITLE,
     description: site.description,
-    images: ["/og.png"],
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,
@@ -94,7 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <SmoothScroll />
         <MotionEffects />
-        <Navbar nav={visibleNav} />
+        <Navbar nav={visibleNav} services={serviceNav} />
         <main id="main" className="flex-1">
           {children}
         </main>

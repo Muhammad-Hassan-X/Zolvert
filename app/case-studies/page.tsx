@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { verified } from "@/content/proof";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
-  title: "Case studies",
+export const metadata: Metadata = pageMetadata({
+  path: "/case-studies",
+  title: "Case Studies — B2B Lead Generation & Automation Results",
   description: `Lead generation and automation systems ${site.name} has built for B2B companies, with the numbers behind them.`,
-  alternates: { canonical: "/case-studies" },
-  openGraph: { url: `${site.url}/case-studies`, title: `Case studies — ${site.name}` },
-};
+});
 
 export default function CaseStudiesPage() {
   const studies = verified.caseStudies;

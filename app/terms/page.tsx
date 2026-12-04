@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { LegalShell, LegalSection, LegalParagraph, LegalList } from "@/components/LegalShell";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/terms",
   title: "Terms of Service",
-  description: `The terms governing use of ${site.name}'s website and services.`,
-};
+  description: `The terms governing use of ${site.name}'s website and its lead generation, booking and AI automation services.`,
+});
 
 export default function TermsPage() {
   return (

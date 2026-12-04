@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site } from "@/lib/site";
@@ -19,12 +20,11 @@ export async function generateMetadata({ params }: PageProps<"/case-studies/[slu
   const study = verified.caseStudies.find((c) => c.slug === slug);
   if (!study) return {};
   const description = `${study.company}: ${study.metricValue} ${study.metricLabel}. ${study.problem}`;
-  return {
+  return pageMetadata({
+    path: `/case-studies/${study.slug}`,
     title: `${study.company} case study — ${study.metricValue} ${study.metricLabel}`,
     description,
-    alternates: { canonical: `/case-studies/${study.slug}` },
-    openGraph: { url: `${site.url}/case-studies/${study.slug}`, title: `${study.company} — ${site.name} case study`, description },
-  };
+  });
 }
 
 export default async function CaseStudyPage({ params }: PageProps<"/case-studies/[slug]">) {

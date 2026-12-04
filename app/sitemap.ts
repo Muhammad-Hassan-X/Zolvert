@@ -1,26 +1,42 @@
 import type { MetadataRoute } from "next";
-import { pillars, site } from "@/lib/site";
+import { site } from "@/lib/site";
+import { services } from "@/lib/services";
 import { verified } from "@/content/proof";
 
+type Entry = MetadataRoute.Sitemap[number];
+
+/** Indexable pages that are not generated from data. Never add redirects, 404s or #section links. */
+const STATIC_PAGES: { path: string; priority: number; changeFrequency: Entry["changeFrequency"] }[] = [
+  { path: "/", priority: 1, changeFrequency: "weekly" },
+  { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/about", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/contact", priority: 0.7, changeFrequency: "yearly" },
+  { path: "/case-studies", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
+  { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
+];
+
+/**
+ * www URLs only. The sitemap is generated at build time, so lastModified is the build date.
+ * Service and case-study pages come from their data files, so new ones are added automatically.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
+  const url = (path: string) => (path === "/" ? `${site.url}/` : `${site.url}${path}`);
+
   return [
-    { url: site.url, lastModified, changeFrequency: "monthly", priority: 1 },
-    { url: `${site.url}/about`, lastModified, changeFrequency: "monthly", priority: 0.7 },
-    ...pillars.map((p) => ({
-      url: `${site.url}/services/${p.slug}`,
+    ...STATIC_PAGES.map((p) => ({ url: url(p.path), lastModified, changeFrequency: p.changeFrequency, priority: p.priority })),
+    ...services.map((s) => ({
+      url: url(`/services/${s.slug}`),
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    { url: `${site.url}/case-studies`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     ...verified.caseStudies.map((c) => ({
-      url: `${site.url}/case-studies/${c.slug}`,
+      url: url(`/case-studies/${c.slug}`),
       lastModified,
       changeFrequency: "yearly" as const,
       priority: 0.6,
     })),
-    { url: `${site.url}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${site.url}/terms`, lastModified, changeFrequency: "yearly", priority: 0.3 },
   ];
 }
