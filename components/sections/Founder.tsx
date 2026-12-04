@@ -8,11 +8,12 @@ import { Icon } from "@/components/ui/icons";
 export function Founder() {
   return (
     <Section id="founder" tone="paper" aria-labelledby="founder-title">
-      <div className="grid grid-cols-12 gap-x-6 gap-y-10">
-        <Reveal className="col-span-12 sm:col-span-6 lg:col-span-4">
-          <FounderPhoto className="w-full max-w-[200px] sm:max-w-[240px]" sizes="240px" />
+      {/* Photo and text sit side by side as one block, centred against each other. */}
+      <div className="grid gap-10 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] md:items-center md:gap-14 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-20">
+        <Reveal>
+          <FounderPhoto className="w-full max-w-[220px] md:max-w-none" sizes="(min-width: 1024px) 300px, 260px" />
         </Reveal>
-        <div className="col-span-12 flex flex-col lg:col-span-7 lg:col-start-6">
+        <div className="flex max-w-2xl flex-col">
           <SectionLabel number="01">Founder</SectionLabel>
           <Reveal mode="words" as="h2" id="founder-title" className="display mt-5 text-balance text-[2.25rem] text-ink sm:text-5xl">
             <Words text="Complete systems, not isolated workflows." />
