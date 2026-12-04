@@ -38,8 +38,8 @@ export const founder = {
   role: "Founder, Zolvert",
   initials: "MH",
   linkedin: "https://www.linkedin.com/in/muhammad-hassan-x",
-  // TODO(asset): add the founder photo at /public/founder.jpg (square, ≥ 800px) and set this to "/founder.jpg".
-  photo: null as string | null,
+  /** 800×1000 portrait (4:5), matching the frame it is shown in. */
+  photo: "/founder.jpg" as string | null,
   why: [
     "Most growth problems are not a missing tool. They are gaps between tools: an ad that fills a form nobody answers for a day, a booked call that never reaches the CRM.",
     "Zolvert builds the whole path, from the first click to the booked call and the CRM record, so every step is measured and nothing falls through.",

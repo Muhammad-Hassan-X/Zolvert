@@ -54,6 +54,7 @@ const personJsonLd = {
     "@type": "Person",
     name: founder.name,
     jobTitle: founder.role,
+    ...(founder.photo ? { image: `${site.url}${founder.photo}` } : {}),
     worksFor: { "@type": "Organization", name: site.name, url: site.url, logo: LOGO_URL, sameAs: SAME_AS },
     sameAs: [founder.linkedin],
   },

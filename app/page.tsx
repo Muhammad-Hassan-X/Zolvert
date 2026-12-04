@@ -36,6 +36,7 @@ const orgJsonLd = {
     "@type": "Person",
     name: founder.name,
     jobTitle: founder.role,
+    ...(founder.photo ? { image: `${site.url}${founder.photo}` } : {}),
     sameAs: [founder.linkedin],
   },
   hasOfferCatalog: {
