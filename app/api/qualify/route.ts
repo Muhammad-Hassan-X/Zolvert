@@ -7,7 +7,8 @@ import { normalise, validate } from "@/lib/qualify";
  */
 
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
+// Generous enough for a real visitor correcting and resending; the honeypot catches bots.
+const MAX_PER_WINDOW = 10;
 
 // Best-effort rate limit per IP. In-memory, so it resets per serverless instance;
 // enough to stop casual abuse. Use a shared store (e.g. Vercel KV) for a hard limit.
@@ -28,7 +29,7 @@ const json = (status: number, body: Record<string, unknown>) =>
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (rateLimited(ip)) {
-    return json(429, { ok: false, error: "Too many submissions. Please try again in a few minutes." });
+    return json(429, { ok: false, error: "You've sent several messages in a short time. Please wait a few minutes and try again, or email us." });
   }
 
   let raw: Record<string, unknown>;

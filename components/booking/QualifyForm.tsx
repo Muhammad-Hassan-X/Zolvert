@@ -57,10 +57,16 @@ export function QualifyForm() {
       <div role="status" className="border-t border-ink pt-8">
         <p className="flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.08em] text-ink">
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-signal ring-1 ring-ink" />
-          Received
+          Message delivered
         </p>
-        <p className="display mt-3 text-[28px] text-ink">Thanks. We&apos;ll reply within one working day.</p>
-        <p className="mt-3 text-muted">If it&apos;s urgent, email {site.email}.</p>
+        <p className="display mt-3 text-[28px] text-ink">Your message has been delivered.</p>
+        <p className="mt-3 text-muted">
+          Our team will contact you soon. If it&apos;s urgent, email{" "}
+          <a href={`mailto:${site.email}`} className="text-ink underline underline-offset-4">
+            {site.email}
+          </a>
+          .
+        </p>
       </div>
     );
   }
