@@ -10,7 +10,7 @@ export function Founder() {
     <Section id="founder" tone="paper" aria-labelledby="founder-title">
       <div className="grid grid-cols-12 gap-x-6 gap-y-10">
         <Reveal className="col-span-12 sm:col-span-6 lg:col-span-4">
-          <FounderPhoto sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" />
+          <FounderPhoto className="w-full max-w-[200px] sm:max-w-[240px]" sizes="240px" />
         </Reveal>
         <div className="col-span-12 flex flex-col lg:col-span-7 lg:col-start-6">
           <SectionLabel number="01">Founder</SectionLabel>
