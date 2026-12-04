@@ -1,38 +1,55 @@
-import { steps } from "@/lib/site";
-import { Container } from "@/components/ui/Container";
-import { SectionHead } from "@/components/ui/SectionHead";
-import { BadgePill } from "@/components/ui/BadgePill";
+import { deliveryPromise, timeline } from "@/lib/site";
+import { Section, SectionHeader } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
+import { TimelineProgress } from "@/components/ui/TimelineProgress";
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="border-t border-hairline-soft bg-surface-soft py-16 sm:py-24">
-      <Container>
-        <SectionHead
-          eyebrow={<BadgePill>How it works</BadgePill>}
-          title={
-            <span className="text-3xl font-semibold leading-tight tracking-[-0.015em] sm:text-[40px]">
-              From cold pipeline to booked calendar
-            </span>
-          }
-          description="A proven four-step system that gets your first qualified call on the calendar and keeps compounding from there."
-        />
-        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, index) => (
-            <li key={step.title} className="h-full">
-              <Reveal delay={index * 70} className="h-full">
-                <div className="h-full rounded-md border border-hairline bg-canvas p-6">
-                  <span className="text-sm font-semibold text-muted-soft">
-                    Step {index + 1}
-                  </span>
-                  <h3 className="mt-3 text-lg font-semibold text-ink">{step.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{step.description}</p>
-                </div>
+    <Section id="how-it-works" tone="paper">
+      <SectionHeader
+        number="03"
+        label="Process"
+        title="From kickoff to booked calls in three weeks."
+        intro={
+          <p>
+            {deliveryPromise}. Here is who does what at each step, so you know exactly what we need
+            from you and when.
+          </p>
+        }
+      />
+
+      <div className="relative mt-16 lg:mt-24">
+        {/* Rails: horizontal on desktop, vertical on mobile. */}
+        <div aria-hidden="true" className="absolute left-0 right-0 top-[7px] hidden h-px bg-hairline lg:block" />
+        <TimelineProgress axis="x" className="absolute left-0 right-0 top-[7px] hidden h-px lg:block" />
+        <div aria-hidden="true" className="absolute bottom-0 left-[7px] top-0 w-px bg-hairline lg:hidden" />
+        <TimelineProgress axis="y" className="absolute bottom-0 left-[7px] top-0 w-px lg:hidden" />
+
+        <ol className="grid gap-12 lg:grid-cols-4 lg:gap-8">
+          {timeline.map((step, i) => (
+            <li key={step.title} className="relative pl-10 lg:pl-0 lg:pt-12">
+              <span
+                aria-hidden="true"
+                className="absolute left-0 top-0 h-[15px] w-[15px] border border-ink bg-canvas lg:top-0"
+              />
+              <Reveal index={i}>
+                <p className="font-mono text-[13px] uppercase tracking-[0.08em] text-muted">{step.when}</p>
+                <h3 className="display mt-2 text-[28px] text-ink">{step.title}</h3>
+                <dl className="mt-5 space-y-4 text-[15px]">
+                  <div>
+                    <dt className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink">Zolvert</dt>
+                    <dd className="mt-1 text-body">{step.zolvert}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-mono text-[12px] uppercase tracking-[0.08em] text-ink">You</dt>
+                    <dd className="mt-1 text-muted">{step.client}</dd>
+                  </div>
+                </dl>
               </Reveal>
             </li>
           ))}
         </ol>
-      </Container>
-    </section>
+      </div>
+    </Section>
   );
 }

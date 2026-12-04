@@ -22,7 +22,9 @@ export type IconName =
 
 type IconProps = SVGProps<SVGSVGElement> & { name: IconName };
 
-export function Icon({ name, ...props }: IconProps) {
+export function Icon({ name, ...rest }: IconProps) {
+  // Icons are decorative; their buttons/links carry the accessible name.
+  const props: SVGProps<SVGSVGElement> = { "aria-hidden": true, focusable: "false", ...rest };
   const stroke = {
     fill: "none",
     stroke: "currentColor",

@@ -31,7 +31,7 @@ export function Logo({
       >
         <Image
           src={tone === "dark" ? "/zolvert-mark.png" : "/zolvert-mark-white.png"}
-          alt=""
+          alt="Zolvert logo"
           width={28}
           height={28}
           className="h-7 w-7"
@@ -40,8 +40,8 @@ export function Logo({
       </span>
       <span
         className={cn(
-          "inline-flex text-[18px] font-semibold tracking-[-0.02em]",
-          tone === "dark" ? "text-ink" : "text-on-dark"
+          "inline-flex font-display text-[19px] font-semibold tracking-[-0.02em]",
+          tone === "dark" ? "text-ink" : "text-on-system"
         )}
       >
         {WORDMARK.map((letter, i) => (

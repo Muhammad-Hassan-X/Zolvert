@@ -3,73 +3,73 @@ import { site, footer, social } from "@/lib/site";
 import type { IconName } from "@/components/ui/icons";
 import { Icon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/Logo";
+import { Container } from "@/components/ui/Container";
+import { FooterCta } from "@/components/sections/FooterCta";
+import { linksToHiddenSection } from "@/content/proof";
 
 export function Footer() {
   return (
-    <footer className="bg-surface-dark pt-14 pb-8 text-on-dark-soft">
-      <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
-          <div className="flex flex-col items-start gap-4">
-            <Link
-              href="/"
-              className="rounded-md"
-              aria-label={`${site.name} — home`}
-            >
-              <Logo tone="light" animated={false} />
-            </Link>
-            <p className="max-w-xs text-sm leading-relaxed">
-              {site.tagline}. Built to fill pipelines with qualified conversations — not metrics
-              that just look good in a deck.
-            </p>
-            <a
-              href={`mailto:${site.email}`}
-              className="text-sm font-medium text-on-dark underline-offset-4 hover:text-on-dark hover:underline"
-            >
-              {site.email}
-            </a>
+    <>
+      <FooterCta />
+      <footer className="system-band on-system pb-10 pt-16 text-on-system-muted lg:pt-20">
+        <Container>
+          <div className="grid grid-cols-12 gap-x-6 gap-y-12">
+            <div className="col-span-12 lg:col-span-5">
+              <Link href="/" className="inline-flex min-h-11 items-center rounded-base" aria-label={`${site.name} — home`}>
+                <Logo tone="light" animated={false} />
+              </Link>
+              <p className="mt-4 max-w-sm text-[15px] leading-relaxed">
+                Lead generation, AI qualification and CRM automation for B2B companies, built as
+                one system you own.
+              </p>
+              <a
+                href={`mailto:${site.email}`}
+                className="mt-4 inline-flex min-h-11 items-center text-[15px] text-on-system underline-offset-4 hover:underline"
+              >
+                {site.email}
+              </a>
+            </div>
+
+            {footer.columns.map((column) => (
+              <nav key={column.title} aria-label={column.title} className="col-span-6 sm:col-span-4 lg:col-span-2">
+                <h2 className="font-mono text-[12px] uppercase tracking-[0.08em] text-on-system">{column.title}</h2>
+                <ul className="mt-4 flex flex-col">
+                  {column.links
+                    .filter((link) => !linksToHiddenSection(link.href))
+                    .map((link) => (
+                      <li key={link.label}>
+                        <a href={link.href} className="inline-flex min-h-11 min-w-11 items-center text-[15px] transition-colors duration-150 hover:text-on-system">
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                </ul>
+              </nav>
+            ))}
           </div>
 
-          {footer.columns.map((column) => (
-            <nav key={column.title} aria-label={column.title}>
-              <h3 className="text-sm font-semibold text-on-dark">{column.title}</h3>
-              <ul className="mt-4 flex flex-col gap-3">
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="text-sm transition-colors hover:text-on-dark"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-        </div>
-
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-surface-dark-elevated pt-6 sm:flex-row">
-          <p className="text-sm">
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
-          </p>
-          <ul className="flex flex-wrap items-center justify-center gap-2 sm:justify-end sm:gap-3">
-            {social.map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={item.label}
-                  style={{ color: item.color }}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full transition-[filter,background-color] hover:bg-surface-dark-elevated hover:brightness-125"
-                >
-                  <Icon name={item.icon as IconName} className="h-[18px] w-[18px]" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </footer>
+          <div className="mt-14 flex flex-col-reverse items-start justify-between gap-6 border-t border-system-line pt-6 sm:flex-row sm:items-center">
+            <p className="text-[14px]">
+              © {new Date().getFullYear()} {site.name}. All rights reserved.
+            </p>
+            <ul className="-ml-3 flex flex-wrap items-center sm:ml-0">
+              {social.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${item.label} (opens in a new tab)`}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-base transition-colors duration-150 hover:text-on-system"
+                  >
+                    <Icon name={item.icon as IconName} className="h-[18px] w-[18px]" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </footer>
+    </>
   );
 }

@@ -1,34 +1,40 @@
 @import "tailwindcss";
 
+/*
+ * Zolvert design tokens — "control room, editorial calm".
+ * A light, paper-like reading surface interrupted by dark "system" bands.
+ * One accent (signal), used only for live data, flow particles, booked states
+ * and the active nav indicator. Never for body text on light backgrounds.
+ */
 @theme {
-  --color-primary: #111111;
-  --color-primary-active: #242424;
-  --color-primary-disabled: #e5e7eb;
-  --color-ink: #111111;
-  --color-body: #374151;
-  --color-muted: #6b7280;
-  --color-muted-soft: #898989;
-  --color-hairline: #e5e7eb;
-  --color-hairline-soft: #f3f4f6;
-  --color-canvas: #ffffff;
-  --color-surface-soft: #f8f9fa;
-  --color-surface-card: #f5f5f5;
-  --color-surface-strong: #e5e7eb;
-  --color-surface-dark: #101010;
-  --color-surface-dark-elevated: #1a1a1a;
-  --color-on-primary: #ffffff;
-  --color-on-dark: #ffffff;
-  --color-on-dark-soft: #a1a1aa;
-  --color-brand-accent: #3b82f6;
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-error: #ef4444;
-  --color-badge-orange: #fb923c;
-  --color-badge-pink: #ec4899;
-  --color-badge-violet: #8b5cf6;
-  --color-badge-emerald: #34d399;
+  --color-canvas: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-ink: #0e0f0c;
+  --color-body: #2b2e29;
+  --color-muted: #5b5f58; /* 6.1:1 on canvas, 6.6:1 on white */
+  --color-hairline: #e3e1da;
+  --color-hairline-strong: #c9c6bc;
+
+  --color-system: #0b0d0c;
+  --color-system-raised: #121513;
+  --color-system-line: #1e2420;
+  --color-on-system: #f2f3ee;
+  --color-on-system-muted: #9ba19a; /* 7.4:1 on system */
+
+  /* Accent. Switch to mint #3ddc97 here to re-skin the whole site. */
+  --color-signal: #c6ff3d;
+  --color-on-signal: #0e0f0c;
+
+  --color-error: #a8200d;
+
+  --radius-base: 2px;
+  --radius-panel: 12px;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-geist), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -36,33 +42,262 @@
     scroll-behavior: smooth;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    html:not(.lenis) {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Anchor jumps land below the sticky header. */
+  [id] {
+    scroll-margin-top: 72px;
+  }
+
   body {
     background-color: var(--color-canvas);
     color: var(--color-body);
     font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      font-size: 18px;
+    }
   }
 
   ::selection {
     background-color: var(--color-ink);
-    color: var(--color-on-primary);
+    color: var(--color-canvas);
   }
 
   :focus-visible {
     outline: 2px solid var(--color-ink);
-    outline-offset: 2px;
+    outline-offset: 3px;
+  }
+
+  .on-system :focus-visible,
+  .on-system:focus-visible {
+    outline-color: var(--color-signal);
+  }
+}
+
+@layer components {
+  /* Dark full-bleed band with a 1px grid. */
+  .system-band {
+    background-color: var(--color-system);
+    background-image:
+      linear-gradient(var(--color-system-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-system-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -1px -1px;
+    color: var(--color-on-system);
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
   }
 }
 
 /*
  * Lenis disables pointer events on iframes so embedded media cannot hijack
- * wheel input. The Cal.com booking widget is interactive and is already scoped
- * with data-lenis-prevent, so opt it back in.
+ * wheel input. The Cal.com booking widget is interactive, so opt it back in.
+ * (Cal.com creates the iframe itself, so match it through the container.)
  */
-.lenis.lenis-smooth iframe[data-lenis-allow] {
+.lenis.lenis-smooth [data-booking-embed] iframe {
   pointer-events: auto;
 }
 
+/* ------------------------------------------------------------------------ */
+/* Motion. Everything here is opt-in via html[data-motion="on"], which an    */
+/* inline script sets only when the user has not asked for reduced motion.   */
+/* Without JS, or with reduced motion, all content is visible immediately.   */
+/* ------------------------------------------------------------------------ */
+
+[data-motion="on"] [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+[data-motion="on"] [data-reveal] {
+  transition:
+    opacity 600ms var(--ease-brand),
+    transform 600ms var(--ease-brand);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-motion="on"] [data-reveal][data-instant] {
+  transition: none;
+}
+
+/* Word-by-word heading reveal: words sit inside a [data-reveal] parent. */
+[data-motion="on"] [data-reveal] .reveal-word {
+  display: inline-block;
+  transition:
+    opacity 600ms var(--ease-brand),
+    transform 600ms var(--ease-brand);
+  transition-delay: calc(var(--word-i, 0) * 40ms);
+}
+
+[data-motion="on"] [data-reveal]:not([data-revealed]) .reveal-word {
+  opacity: 0;
+  transform: translateY(0.35em);
+}
+
+[data-motion="on"] [data-reveal][data-instant] .reveal-word {
+  transition: none;
+}
+
+/* Headings using word reveal should not also slide as a block. */
+[data-motion="on"] [data-reveal="words"]:not([data-revealed]) {
+  opacity: 1;
+  transform: none;
+}
+
+/* SVG diagrams that draw in. */
+.draw-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+[data-motion="on"] .draw-path {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 900ms var(--ease-brand);
+  transition-delay: calc(var(--draw-i, 0) * 120ms);
+}
+
+[data-motion="on"] [data-active="true"] .draw-path {
+  stroke-dashoffset: 0;
+}
+
+/* Hero entrance: transform only, so the H1 is visible at first paint (LCP). */
+@keyframes hero-rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-motion="on"] .hero-rise {
+  animation: hero-rise 600ms var(--ease-brand) both;
+}
+
+[data-motion="on"] .hero-fade {
+  animation: hero-fade 600ms var(--ease-brand) both;
+  animation-delay: var(--hero-delay, 120ms);
+}
+
+/* Timeline progress line, scroll-linked where supported. */
+@keyframes timeline-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes timeline-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.timeline-progress {
+  transform-origin: left center;
+  transform: scaleX(var(--progress, 1));
+}
+
+.timeline-progress-y {
+  transform-origin: center top;
+  transform: scaleY(var(--progress, 1));
+}
+
+@supports (animation-timeline: view()) {
+  [data-motion="on"] .timeline-progress {
+    animation: timeline-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 60%;
+  }
+
+  [data-motion="on"] .timeline-progress-y {
+    animation: timeline-grow-y linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 70%;
+  }
+}
+
+/* Live-data pulse for signal dots. */
+@keyframes signal-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+[data-motion="on"] .signal-pulse {
+  animation: signal-pulse 2.4s ease-in-out infinite;
+}
+
+/* Event-log rows entering. */
+@keyframes log-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-motion="on"] .log-in {
+  animation: log-in 300ms var(--ease-brand) both;
+}
+
+/* Hero static scene: particles travel along the pipeline path. */
+@keyframes flow-x {
+  from {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+/* Logo intro. */
 @keyframes zolvert-logo-mark {
   0% {
     opacity: 0;
@@ -83,14 +318,19 @@
   }
 }
 
-@layer utilities {
-  @media (prefers-reduced-motion: no-preference) {
-    .logo-mark {
-      animation: zolvert-logo-mark 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 80ms backwards;
-    }
+[data-motion="on"] .logo-mark {
+  animation: zolvert-logo-mark 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 80ms backwards;
+}
 
-    .logo-letter {
-      animation: zolvert-logo-letter 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    }
-  }
+[data-motion="on"] .logo-letter {
+  animation: zolvert-logo-letter 0.55s var(--ease-brand) backwards;
+}
+
+/* Hide native scrollbars on swipe rows while keeping them scrollable. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
