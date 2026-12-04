@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { cn } from "@/lib/cn";
 import { GATES, type GateKey } from "@/components/hero/pipeline";
 import { StaticPipeline } from "@/components/hero/StaticPipeline";
@@ -15,15 +15,20 @@ const total = GATES.reduce((sum, g) => sum + g.count, 0);
  */
 export function HeroVisual() {
   const [activeGate, setActiveGate] = useState<GateKey | null>(null);
+  const [sceneReady, setSceneReady] = useState(false);
+  const onSceneReady = useCallback(() => setSceneReady(true), []);
 
   return (
-    <div className="relative pb-28 lg:pb-32">
+    <div className="relative pb-32 lg:pb-40">
       <figure
         className="system-band relative aspect-[4/3] overflow-hidden rounded-panel"
         aria-labelledby="hero-scene-caption"
       >
-        <StaticPipeline activeGate={activeGate} />
-        <HeroScene activeGate={activeGate} />
+        {/* Static frame stays until the WebGL scene has drawn (or forever on mobile / reduced motion). */}
+        <div className={cn("absolute inset-0 transition-opacity duration-500", sceneReady ? "opacity-0" : "opacity-100")}>
+          <StaticPipeline activeGate={activeGate} />
+        </div>
+        <HeroScene activeGate={activeGate} onReady={onSceneReady} />
 
         {/* Gate labels (HTML so they are keyboard-focusable and readable). */}
         <ul className="absolute inset-x-0 top-4 flex" aria-label="Pipeline stages">
@@ -59,7 +64,7 @@ export function HeroVisual() {
       </figure>
 
       {/* Pipeline card: overlaps the scene's lower-left edge instead of covering it. */}
-      <div className="absolute bottom-0 left-4 w-[min(320px,calc(100%-2rem))] rounded-panel border border-hairline bg-surface/90 p-5 shadow-[0_12px_40px_-12px_rgba(14,15,12,0.25)] backdrop-blur-md sm:left-6 lg:-left-12">
+      <div className="absolute bottom-0 left-4 w-[min(320px,calc(100%-2rem))] rounded-panel border border-hairline bg-surface/90 p-5 shadow-[0_12px_40px_-12px_rgba(14,15,12,0.25)] backdrop-blur-md sm:left-6 lg:left-0 xl:-left-6">
         <div className="flex items-baseline justify-between gap-3">
           <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-muted">Lead pipeline</p>
           <p className="flex items-center gap-1.5 font-mono text-[12px] text-ink">
