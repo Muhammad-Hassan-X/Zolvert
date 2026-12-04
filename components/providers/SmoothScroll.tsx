@@ -18,13 +18,16 @@ export function SmoothScroll() {
 
     const onClick = (event: MouseEvent) => {
       const anchor = (event.target as HTMLElement | null)?.closest?.(
-        'a[href^="#"]'
+        'a[href^="#"], a[href^="/#"]'
       ) as HTMLAnchorElement | null;
       if (!anchor) return;
       if (anchor.hasAttribute("data-no-smooth")) return;
 
-      const hash = anchor.getAttribute("href");
-      if (!hash) return;
+      const href = anchor.getAttribute("href");
+      if (!href) return;
+      // "/#section" links only scroll in place on the homepage; elsewhere they navigate.
+      if (href.startsWith("/#") && window.location.pathname !== "/") return;
+      const hash = href.startsWith("/") ? href.slice(1) : href;
 
       const isTop = hash === "#" || hash === "#top";
       const target = isTop ? null : document.getElementById(hash.slice(1));

@@ -37,7 +37,7 @@ export function Hero() {
             <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-hairline-soft pt-6 text-sm text-muted">
               <span className="flex items-center gap-2">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-success" />
-                Live pipeline in 14 days
+                First campaigns live in 2–3 weeks
               </span>
               <span className="flex items-center gap-2">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-ink" />

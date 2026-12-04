@@ -134,7 +134,7 @@ export default function HeroCanvas() {
 
     let running = false;
     let raf = 0;
-    const clock = new THREE.Clock();
+    const timer = new THREE.Timer();
     const pointerTarget = new THREE.Vector2(0, 0);
     const pointerCurrent = new THREE.Vector2(0, 0);
     const damp = 1.6;
@@ -142,10 +142,11 @@ export default function HeroCanvas() {
     const step = () => {
       if (!running) return;
       raf = window.requestAnimationFrame(step);
-      const dt = Math.min(clock.getDelta(), 0.05);
+      timer.update();
+      const dt = Math.min(timer.getDelta(), 0.05);
 
       group.rotation.y += dt * 0.05;
-      group.rotation.x = -rotationBase + Math.sin(clock.elapsedTime * 0.35) * 0.01;
+      group.rotation.x = -rotationBase + Math.sin(timer.getElapsed() * 0.35) * 0.01;
 
       pointerCurrent.x += (pointerTarget.x - pointerCurrent.x) * damp * dt;
       pointerCurrent.y += (pointerTarget.y - pointerCurrent.y) * damp * dt;
@@ -164,7 +165,7 @@ export default function HeroCanvas() {
     const start = () => {
       if (running) return;
       running = true;
-      clock.getDelta();
+      timer.reset();
       raf = window.requestAnimationFrame(step);
     };
     const stop = () => {
@@ -212,6 +213,7 @@ export default function HeroCanvas() {
       pulseGeo.dispose();
       pulseMat.dispose();
       renderer.dispose();
+      timer.dispose();
     };
 
     if (prefersReduced) {

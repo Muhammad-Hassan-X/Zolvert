@@ -9,9 +9,14 @@ import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { Icon } from "@/components/ui/icons";
 
-export function Navbar() {
+type NavItem = { label: string; href: string };
+
+/** `nav` is passed from the server layout so links to hidden sections are already filtered out. */
+export function Navbar({ nav }: { nav: readonly NavItem[] }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  // Section links are "#id"; off the homepage they must point back to "/#id".
+  const toHref = (href: string) => (pathname !== "/" && href.startsWith("#") ? `/${href}` : href);
 
   useEffect(() => {
     if (!open) return;
@@ -39,10 +44,10 @@ export function Navbar() {
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
-          {site.nav.map((item) => (
+          {nav.map((item) => (
             <a
               key={item.label}
-              href={item.href}
+              href={toHref(item.href)}
               className="text-sm font-medium text-muted transition-colors hover:text-ink"
             >
               {item.label}
@@ -51,7 +56,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button href={site.cta.primary.href} className="hidden sm:inline-flex">
+          <Button href={toHref(site.cta.primary.href)} className="hidden sm:inline-flex">
             {site.cta.primary.label}
           </Button>
           <button
@@ -76,10 +81,10 @@ export function Navbar() {
       >
         <Container className="flex flex-col gap-1 py-4">
           <nav aria-label="Mobile" className="flex flex-col">
-            {site.nav.map((item) => (
+            {nav.map((item) => (
               <a
                 key={item.label}
-                href={item.href}
+                href={toHref(item.href)}
                 onClick={() => setOpen(false)}
                 className="rounded-md px-3 py-3 text-[16px] font-medium text-ink transition-colors hover:bg-surface-soft"
               >
@@ -88,7 +93,7 @@ export function Navbar() {
             ))}
           </nav>
           <div className="mt-2 border-t border-hairline-soft pt-4">
-            <Button href={site.cta.primary.href} className="w-full" onClick={() => setOpen(false)}>
+            <Button href={toHref(site.cta.primary.href)} className="w-full" onClick={() => setOpen(false)}>
               {site.cta.primary.label}
             </Button>
           </div>

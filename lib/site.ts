@@ -1,7 +1,7 @@
 export const site = {
   name: "Zolvert",
   domain: "zolvert.com",
-  url: "https://zolvert.com",
+  url: "https://www.zolvert.com",
   email: "contact@zolvert.com",
   tagline: "B2B lead generation & AI automation",
   description:
@@ -76,40 +76,6 @@ export const steps = [
   {
     title: "Scale",
     description: "We measure what converts, double down on what works, and hand over a system you own and control.",
-  },
-] as const;
-
-export const outcomes = [
-  { value: "3.2x", label: "More qualified leads", note: "in the first 90 days, on average" },
-  { value: "+41%", label: "More booked calls", note: "month over month for active accounts" },
-  { value: "2x", label: "Pipeline value", note: "from existing channels alone" },
-  { value: "60%", label: "Less follow-up time", note: "automated with AI workflows" },
-] as const;
-
-export const testimonials = [
-  {
-    initials: "MK",
-    name: "Maya Kovačević",
-    role: "Head of Sales, Arcadia",
-    quote:
-      "Zolvert rebuilt our pipeline from the ground up. Three months in, our reps were spending their time on booked calls instead of chasing cold leads.",
-    tone: "violet",
-  },
-  {
-    initials: "JT",
-    name: "James Thornton",
-    role: "Founder, Northbeam",
-    quote:
-      "The AI qualification alone cut our response time from hours to seconds. Inbound that used to go cold now books before we close the laptop.",
-    tone: "orange",
-  },
-  {
-    initials: "LP",
-    name: "Lea Petersen",
-    role: "Demand Gen Lead, Circa",
-    quote:
-      "We finally know which campaigns produce revenue. Zolvert made our CRM a real pipeline instead of a graveyard of stale contacts.",
-    tone: "emerald",
   },
 ] as const;
 
@@ -211,33 +177,6 @@ export const integrations = [
   "OpenAI",
 ] as const;
 
-export const clientWordmarks = ["ARCADIA", "northbeam", "CIRCA", "vela.", "HARBORLINE"] as const;
-
-export const testimonialsRating = 5;
-
-export const caseStudies = [
-  {
-    company: "ARCADIA",
-    industry: "B2B SaaS · Sales intelligence",
-    metricValue: "×5",
-    metricLabel: "booked meetings per month",
-    summary:
-      "Cold outreach produced a handful of meetings a month and zero predictability. Zolvert rebuilt the offer, sequencing, and lead routing around their demo — 12 qualified meetings booked in month one, then held steady.",
-    quote:
-      "We finally have a pipeline we can plan against. Zolvert turned outreach from a chore into our most predictable revenue channel.",
-  },
-  {
-    company: "Northbeam",
-    industry: "Boutique consulting · Strategy",
-    metricValue: "€240k",
-    metricLabel: "pipeline value in 90 days",
-    summary:
-      "A consulting firm selling €30k+ engagements had no repeatable acquisition system. We wired inbound qualification, AI follow-up, and CRM automation so every enquiry got a response in minutes — and partners only touched qualified work.",
-    quote:
-      "The AI follow-up is relentless in the best way. Deals that used to go silent now come back to life on their own.",
-  },
-] as const;
-
 export const faqs = [
   {
     q: "How fast will we see results?",
@@ -270,27 +209,27 @@ export const footer = {
     {
       title: "Services",
       links: [
-        { label: "Lead generation", href: "#services" },
-        { label: "Client acquisition", href: "#services" },
-        { label: "AI automation", href: "#capabilities" },
-        { label: "Sales ops & CRM", href: "#capabilities" },
+        { label: "Lead generation", href: "/#services" },
+        { label: "Client acquisition", href: "/#services" },
+        { label: "AI automation", href: "/#capabilities" },
+        { label: "Sales ops & CRM", href: "/#capabilities" },
       ],
     },
     {
       title: "Company",
       links: [
-        { label: "About", href: "#" },
-        { label: "Clients", href: "#clients" },
-        { label: "Contact", href: "#book-a-call" },
+        { label: "About", href: "/#book-a-call" }, // TODO(about): point to /about once Phase 2 ships
+        { label: "Clients", href: "/#clients" },
+        { label: "Contact", href: "/#book-a-call" },
       ],
     },
     {
       title: "Resources",
       links: [
-        { label: "How it works", href: "#how-it-works" },
-        { label: "Results", href: "#results" },
-        { label: "Case studies", href: "#case-studies" },
-        { label: "FAQ", href: "#faq" },
+        { label: "How it works", href: "/#how-it-works" },
+        { label: "Results", href: "/#results" },
+        { label: "Case studies", href: "/#case-studies" },
+        { label: "FAQ", href: "/#faq" },
         { label: "Privacy policy", href: "/privacy" },
         { label: "Terms of service", href: "/terms" },
       ],

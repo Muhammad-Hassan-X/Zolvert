@@ -6,8 +6,8 @@
   --color-primary-disabled: #e5e7eb;
   --color-ink: #111111;
   --color-body: #374151;
-  --color-muted: #6b7280;
-  --color-muted-soft: #898989;
+  --color-muted: #555a52; /* 7.1:1 on #fff, 6.5:1 on #f5f5f5 */
+  --color-muted-soft: #5f635c; /* darkened to meet AA: 6.1:1 on #fff, 5.6:1 on #f5f5f5 */
   --color-hairline: #e5e7eb;
   --color-hairline-soft: #f3f4f6;
   --color-canvas: #ffffff;
@@ -56,10 +56,10 @@
 
 /*
  * Lenis disables pointer events on iframes so embedded media cannot hijack
- * wheel input. The Cal.com booking widget is interactive and is already scoped
- * with data-lenis-prevent, so opt it back in.
+ * wheel input. The Cal.com booking widget is interactive, so opt it back in. (Cal.com creates the iframe itself, so match it through
+ * the container rather than an attribute on the iframe.)
  */
-.lenis.lenis-smooth iframe[data-lenis-allow] {
+.lenis.lenis-smooth [data-booking-embed] iframe {
   pointer-events: auto;
 }
 

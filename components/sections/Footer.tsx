@@ -3,6 +3,7 @@ import { site, footer, social } from "@/lib/site";
 import type { IconName } from "@/components/ui/icons";
 import { Icon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/Logo";
+import { linksToHiddenSection } from "@/content/proof";
 
 export function Footer() {
   return (
@@ -33,7 +34,7 @@ export function Footer() {
             <nav key={column.title} aria-label={column.title}>
               <h3 className="text-sm font-semibold text-on-dark">{column.title}</h3>
               <ul className="mt-4 flex flex-col gap-3">
-                {column.links.map((link) => (
+                {column.links.filter((link) => !linksToHiddenSection(link.href)).map((link) => (
                   <li key={link.label}>
                     <a
                       href={link.href}

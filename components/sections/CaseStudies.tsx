@@ -1,10 +1,14 @@
-import { caseStudies } from "@/lib/site";
+import { verified } from "@/content/proof";
 import { Container } from "@/components/ui/Container";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { BadgePill } from "@/components/ui/BadgePill";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function CaseStudies() {
+  // Only confirmed case studies are shown (see content/proof.ts).
+  const caseStudies = verified.caseStudies;
+  if (caseStudies.length === 0) return null;
+
   return (
     <section id="case-studies" className="border-t border-hairline-soft bg-canvas py-16 sm:py-24">
       <Container>
@@ -15,7 +19,7 @@ export function CaseStudies() {
               Real systems, real numbers
             </span>
           }
-          description="A look inside the campaigns and automations we run. Names are anonymized; the numbers are how they actually ended up."
+          description="A look inside the campaigns and automations we run."
         />
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {caseStudies.map((study, index) => (
@@ -34,9 +38,11 @@ export function CaseStudies() {
                   <span className="text-[16px] font-medium text-ink">{study.metricLabel}</span>
                 </div>
                 <p className="mt-4 text-[15px] leading-relaxed text-muted">{study.summary}</p>
-                <blockquote className="mt-6 border-l-2 border-ink pl-4 text-[15px] italic leading-relaxed text-body">
-                  &ldquo;{study.quote}&rdquo;
-                </blockquote>
+                {study.quote ? (
+                  <blockquote className="mt-6 border-l-2 border-ink pl-4 text-[15px] italic leading-relaxed text-body">
+                    &ldquo;{study.quote}&rdquo;
+                  </blockquote>
+                ) : null}
               </article>
             </Reveal>
           ))}

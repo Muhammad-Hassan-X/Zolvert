@@ -6,6 +6,9 @@ import { site } from "@/lib/site";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { linksToHiddenSection } from "@/content/proof";
+
+const visibleNav = site.nav.filter((item) => !linksToHiddenSection(item.href));
 
 const inter = Inter({
   subsets: ["latin"],
@@ -63,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SmoothScroll />
-        <Navbar />
+        <Navbar nav={visibleNav} />
         <main id="main" className="flex-1">
           {children}
         </main>
