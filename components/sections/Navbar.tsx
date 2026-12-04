@@ -69,11 +69,12 @@ export function Navbar({ nav }: { nav: readonly NavItem[] }) {
   useEffect(() => {
     if (!open) return;
     const panel = panelRef.current;
-    const focusables = () =>
-      Array.from(
-        panel?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') ?? []
-      );
-    focusables()[0]?.focus();
+    // The toggle (now "Close menu") stays reachable inside the trap.
+    const focusables = () => [
+      ...(toggleRef.current ? [toggleRef.current] : []),
+      ...Array.from(panel?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []),
+    ];
+    focusables()[1]?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -105,6 +106,7 @@ export function Navbar({ nav }: { nav: readonly NavItem[] }) {
   }, [open, close]);
 
   return (
+    <>
     <header
       className={cn(
         "sticky top-0 z-50 border-b transition-[background-color,border-color] duration-300 ease-brand",
@@ -156,7 +158,7 @@ export function Navbar({ nav }: { nav: readonly NavItem[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button href={toHref(site.cta.primary.href)} className="hidden sm:inline-flex">
+          <Button href={toHref(site.cta.primary.href)}>
             {site.cta.primary.label}
           </Button>
           <button
@@ -172,11 +174,13 @@ export function Navbar({ nav }: { nav: readonly NavItem[] }) {
           </button>
         </div>
       </Container>
+    </header>
 
-      {/* Mobile: full-screen panel with backdrop. */}
+      {/* Mobile: full-screen panel with backdrop. Rendered outside the header, whose
+          backdrop-filter would otherwise become the containing block for this fixed panel. */}
       <div
         className={cn(
-          "fixed inset-0 top-[var(--header-h,56px)] z-40 md:hidden",
+          "fixed inset-x-0 bottom-0 top-[var(--header-h,56px)] z-40 md:hidden",
           open ? "visible" : "invisible"
         )}
         style={{ ["--header-h" as string]: compact ? "56px" : "72px" }}
@@ -239,6 +243,6 @@ export function Navbar({ nav }: { nav: readonly NavItem[] }) {
           </Container>
         </div>
       </div>
-    </header>
+    </>
   );
 }

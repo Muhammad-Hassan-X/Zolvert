@@ -38,7 +38,7 @@ export function Footer() {
                     .filter((link) => !linksToHiddenSection(link.href))
                     .map((link) => (
                       <li key={link.label}>
-                        <a href={link.href} className="inline-flex min-h-11 items-center text-[15px] transition-colors duration-150 hover:text-on-system">
+                        <a href={link.href} className="inline-flex min-h-11 min-w-11 items-center text-[15px] transition-colors duration-150 hover:text-on-system">
                           {link.label}
                         </a>
                       </li>

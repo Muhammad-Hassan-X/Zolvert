@@ -68,7 +68,7 @@ export function PillarExplorer({ pillars }: { pillars: Pillar[] }) {
                   <h3 className="display text-[28px] text-ink lg:text-[34px]">
                     <a
                       href={`/services/${pillar.slug}`}
-                      className="underline-offset-[6px] decoration-1 hover:underline focus-visible:underline"
+                      className="inline-flex min-h-11 items-center underline-offset-[6px] decoration-1 hover:underline focus-visible:underline"
                     >
                       {pillar.name}
                     </a>
