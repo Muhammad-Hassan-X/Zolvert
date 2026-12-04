@@ -1,90 +1,106 @@
 import { packages } from "@/lib/site";
-import { Container } from "@/components/ui/Container";
-import { SectionHead } from "@/components/ui/SectionHead";
-import { BadgePill } from "@/components/ui/BadgePill";
+import { cn } from "@/lib/cn";
+import { Section, SectionHeader } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function Packages() {
   return (
-    <section id="packages" className="border-t border-hairline-soft bg-surface-soft py-16 sm:py-24">
-      <Container>
-        <SectionHead
-          eyebrow={<BadgePill>Packages</BadgePill>}
-          title={
-            <span className="text-3xl font-semibold leading-tight tracking-[-0.015em] sm:text-[40px]">
-              Choose how you want to grow
-            </span>
-          }
-          description="Whether you want to test our performance model, build a consistent lead-generation engine, or have us build the complete system for you — choose the level that fits your business."
-        />
+    <Section id="packages" tone="white">
+      <SectionHeader
+        number="06"
+        label="Pricing"
+        title="Start small, or have the whole system built."
+        intro={
+          <p>
+            Advertising budget is always separate and paid by you directly to the platforms, with no
+            markup.
+          </p>
+        }
+      />
 
-        <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-3">
-          {packages.map((pkg, index) => (
-            <Reveal key={pkg.name} delay={index * 70} className="h-full">
+      {/* Mobile: swipeable row with snap points. Desktop: three columns. */}
+      <div className="-mx-5 mt-14 sm:-mx-8 lg:mx-0 lg:mt-20">
+        <ul
+          aria-label="Packages"
+          className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:px-8 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0"
+        >
+          {packages.map((pkg, i) => (
+            <Reveal
+              as="li"
+              key={pkg.name}
+              index={i}
+              className="w-[85%] max-w-[380px] shrink-0 snap-center sm:w-[60%] lg:w-auto lg:max-w-none"
+            >
               <article
-                className={
-                  pkg.featured
-                    ? "flex h-full flex-col rounded-lg bg-surface-dark p-6 text-on-dark sm:p-8"
-                    : "flex h-full flex-col rounded-lg border border-hairline bg-canvas p-6 text-ink sm:p-8"
-                }
+                aria-labelledby={`pkg-${i}`}
+                className={cn(
+                  "flex h-full flex-col rounded-base p-6 sm:p-8",
+                  pkg.featured ? "system-band on-system" : "border border-hairline-strong bg-canvas"
+                )}
               >
-                {pkg.featured ? (
-                  <BadgePill tone="dark" className="mb-4 self-start bg-surface-dark-elevated">
-                    Most popular
-                  </BadgePill>
-                ) : null}
-
-                <h3 className="text-[22px] font-semibold tracking-[-0.01em]">
-                  {pkg.name}
-                </h3>
-                <p className={pkg.featured ? "mt-2 text-sm leading-relaxed text-on-dark-soft" : "mt-2 text-sm leading-relaxed text-muted"}>
+                <div className="flex items-center justify-between gap-3">
+                  <h3 id={`pkg-${i}`} className="display text-[26px]">
+                    {pkg.name}
+                  </h3>
+                  {pkg.featured ? (
+                    <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-on-system-muted">
+                      Most chosen
+                    </span>
+                  ) : null}
+                </div>
+                <p className={cn("mt-2 text-[15px]", pkg.featured ? "text-on-system-muted" : "text-muted")}>
                   {pkg.tagline}
                 </p>
 
-                <div className="mt-6">
-                  <p className="text-[28px] font-semibold leading-tight tracking-[-0.01em]">{pkg.price}</p>
-                  <p className={pkg.featured ? "mt-1 text-[13px] font-medium text-on-dark-soft" : "mt-1 text-[13px] font-medium text-muted-soft"}>
-                    {pkg.priceNote}
-                  </p>
-                </div>
-
-                <p className={pkg.featured ? "mt-6 text-[15px] leading-relaxed text-on-dark-soft" : "mt-6 text-[15px] leading-relaxed text-muted"}>
-                  {pkg.blurb}
+                <p className="display mt-8 text-[40px] leading-none">{pkg.price}</p>
+                <p className={cn("mt-2 text-[14px]", pkg.featured ? "text-on-system-muted" : "text-muted")}>
+                  {pkg.priceNote}
                 </p>
 
-                <ul
-                  className={
-                    pkg.featured
-                      ? "mt-6 flex flex-col gap-3 border-t border-surface-dark-elevated pt-6"
-                      : "mt-6 flex flex-col gap-3 border-t border-hairline-soft pt-6"
-                  }
-                >
+                <dl className={cn("mt-8 space-y-3 border-t pt-6 text-[14px]", pkg.featured ? "border-system-line" : "border-hairline")}>
+                  <div>
+                    <dt className={cn("font-mono text-[11px] uppercase tracking-[0.08em]", pkg.featured ? "text-on-system-muted" : "text-muted")}>
+                      Best for
+                    </dt>
+                    <dd className="mt-1">{pkg.bestFor}</dd>
+                  </div>
+                  <div>
+                    <dt className={cn("font-mono text-[11px] uppercase tracking-[0.08em]", pkg.featured ? "text-on-system-muted" : "text-muted")}>
+                      Term
+                    </dt>
+                    <dd className="mt-1">{pkg.minTerm}</dd>
+                  </div>
+                </dl>
+
+                <ul className={cn("mt-6 flex-1 space-y-2.5 border-t pt-6 text-[15px]", pkg.featured ? "border-system-line" : "border-hairline")}>
                   {pkg.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3 text-[15px] leading-relaxed">
-                      <Icon
-                        name="check"
-                        className={pkg.featured ? "mt-0.5 h-4 w-4 shrink-0 text-on-dark" : "mt-0.5 h-4 w-4 shrink-0 text-ink"}
+                    <li key={feature} className="flex gap-3">
+                      <span
+                        aria-hidden="true"
+                        className={cn("mt-[0.7em] h-px w-3 shrink-0", pkg.featured ? "bg-on-system" : "bg-ink")}
                       />
-                      <span>{feature}</span>
+                      {feature}
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-8 flex flex-1 items-end">
-                  <Button
-                    href={pkg.cta.href}
-                    className={pkg.featured ? "w-full bg-canvas text-ink hover:bg-surface-soft hover:text-ink" : "w-full"}
-                  >
-                    {pkg.cta.label}
-                  </Button>
-                </div>
+                <Button
+                  href={pkg.cta.href}
+                  variant={pkg.featured ? "light" : "primary"}
+                  size="lg"
+                  className="mt-8 w-full"
+                >
+                  {pkg.cta.label}
+                </Button>
               </article>
             </Reveal>
           ))}
-        </div>
-      </Container>
-    </section>
+        </ul>
+        <p className="mt-3 px-5 font-mono text-[12px] text-muted sm:px-8 lg:hidden" aria-hidden="true">
+          Swipe to compare →
+        </p>
+      </div>
+    </Section>
   );
 }

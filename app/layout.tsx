@@ -1,20 +1,39 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { site } from "@/lib/site";
+import { MOTION_BOOT_SCRIPT } from "@/lib/motion";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { MotionEffects } from "@/components/providers/MotionEffects";
 import { linksToHiddenSection } from "@/content/proof";
-
-const visibleNav = site.nav.filter((item) => !linksToHiddenSection(item.href));
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
 });
+
+// Display face: only weight 600 is used.
+const geist = Geist({
+  subsets: ["latin"],
+  weight: ["600"],
+  variable: "--font-geist",
+  display: "swap",
+});
+
+// Mono for labels, metrics and logs; not needed for first paint.
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-geist-mono",
+  display: "swap",
+  preload: false,
+});
+
+const visibleNav = site.nav.filter((item) => !linksToHiddenSection(item.href));
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -56,16 +75,25 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} h-full`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${geist.variable} ${geistMono.variable} h-full`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Sets html[data-motion="on"] before first paint unless reduced motion is preferred. */}
+        <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT_SCRIPT }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
           data-no-smooth
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-primary"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-base focus:bg-ink focus:px-4 focus:py-3 focus:text-sm focus:font-medium focus:text-canvas"
         >
           Skip to content
         </a>
         <SmoothScroll />
+        <MotionEffects />
         <Navbar nav={visibleNav} />
         <main id="main" className="flex-1">
           {children}

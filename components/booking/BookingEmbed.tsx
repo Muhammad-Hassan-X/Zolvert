@@ -6,7 +6,8 @@ import { site } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
 
 const CAL_LINK = "zolvert/meet-the-founder";
-export const BOOKING_URL = `https://cal.com/${CAL_LINK}`;
+// Keep in sync with site.bookingUrl.
+const BOOKING_URL = site.bookingUrl;
 const FALLBACK_AFTER_MS = 4000;
 
 type Status = "loading" | "ready" | "slow" | "failed";
@@ -98,16 +99,16 @@ function BookingSkeleton() {
     <div role="status" aria-live="polite" className="flex flex-1 flex-col gap-6 p-6 sm:p-8">
       <span className="sr-only">Loading the booking calendar…</span>
       <div aria-hidden="true" className="flex flex-1 flex-col gap-6 animate-pulse motion-reduce:animate-none">
-        <div className="h-5 w-48 rounded bg-surface-card" />
+        <div className="h-5 w-48 rounded-base bg-hairline" />
         <div className="grid grid-cols-7 gap-2">
           {Array.from({ length: 35 }).map((_, i) => (
-            <div key={i} className="aspect-square rounded bg-surface-card" />
+            <div key={i} className="aspect-square rounded-base bg-hairline" />
           ))}
         </div>
         <div className="flex flex-col gap-2">
-          <div className="h-10 rounded bg-surface-card" />
-          <div className="h-10 rounded bg-surface-card" />
-          <div className="h-10 rounded bg-surface-card" />
+          <div className="h-10 rounded-base bg-hairline" />
+          <div className="h-10 rounded-base bg-hairline" />
+          <div className="h-10 rounded-base bg-hairline" />
         </div>
       </div>
     </div>
@@ -130,10 +131,10 @@ function BookingFallback({ failed }: { failed: boolean }) {
         You can book directly on our Cal.com page, or email us and we&apos;ll find a time.
       </p>
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <Button href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="h-11">
+        <Button href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
           Open booking page
         </Button>
-        <Button href={`mailto:${site.email}`} variant="secondary" className="h-11">
+        <Button href={`mailto:${site.email}`} variant="secondary">
           {site.email}
         </Button>
       </div>

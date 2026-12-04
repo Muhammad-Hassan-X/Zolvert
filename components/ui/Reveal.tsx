@@ -1,51 +1,92 @@
 "use client";
 
-import type { HTMLAttributes, ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/cn";
+import type { ElementType, HTMLAttributes, ReactNode } from "react";
+import { useEffect, useRef } from "react";
+import { inAnchorJump, staggerDelay } from "@/lib/motion";
 
 type RevealProps = {
   children: ReactNode;
-  delay?: number;
+  /** Position in a stagger group (0-based). Groups wrap every 4 items. */
+  index?: number;
+  /** "block" fades and rises; "words" staggers .reveal-word children (see <Words>). */
+  mode?: "block" | "words";
+  as?: ElementType;
   className?: string;
-} & HTMLAttributes<HTMLDivElement>;
+} & HTMLAttributes<HTMLElement>;
 
-export function Reveal({ children, delay = 0, className, ...props }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+/**
+ * Reveals its content once when it enters the viewport.
+ * - Already in view on mount, or reached by an anchor jump: revealed instantly.
+ * - Reduced motion / no JS: html[data-motion] is never set, so content is simply visible.
+ */
+export function Reveal({
+  children,
+  index = 0,
+  mode = "block",
+  as: Tag = "div",
+  className,
+  style,
+  ...props
+}: RevealProps) {
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || !("IntersectionObserver" in window)) return;
+    if (!el) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reveal = (instant: boolean) => {
+      if (instant) el.setAttribute("data-instant", "");
+      el.setAttribute("data-revealed", "");
+    };
+
+    const rect = el.getBoundingClientRect();
+    const inViewNow = rect.top < window.innerHeight && rect.bottom > 0;
+    if (inViewNow || inAnchorJump() || !("IntersectionObserver" in window)) {
+      reveal(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
+          reveal(inAnchorJump());
           observer.disconnect();
         }
       },
-      reduced
-        ? { threshold: 0 }
-        : { threshold: 0.12, rootMargin: "0px 0px -48px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
+  const delay = staggerDelay(index);
+
   return (
-    <div
+    <Tag
       ref={ref}
-      style={{ transitionDelay: delay > 0 ? `${delay}ms` : undefined }}
-      className={cn(
-        "transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
-        visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0",
-        className
-      )}
+      data-reveal={mode}
+      className={className}
+      style={delay ? { ...style, ["--reveal-delay" as string]: `${delay}ms` } : style}
       {...props}
     >
       {children}
-    </div>
+    </Tag>
+  );
+}
+
+/** Splits a heading into words for the word-by-word reveal (40 ms stagger). */
+export function Words({ text }: { text: string }) {
+  const words = text.split(" ");
+  return (
+    <>
+      {words.map((word, i) => (
+        <span key={i}>
+          <span className="reveal-word" style={{ ["--word-i" as string]: i }}>
+            {word}
+          </span>
+          {i < words.length - 1 ? " " : null}
+        </span>
+      ))}
+    </>
   );
 }
