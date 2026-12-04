@@ -80,7 +80,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="col-span-12 sm:col-span-8 lg:col-span-4 lg:col-start-9">
-            <FounderPhoto sizes="(min-width: 1024px) 380px, 66vw" />
+            <FounderPhoto className="w-full max-w-[200px] sm:max-w-[240px]" sizes="240px" />
             <p className="mt-4 font-medium text-ink">{founder.name}</p>
             <p className="text-[15px] text-muted">{founder.role}</p>
             <p className="mt-4 text-[15px] text-body">{founder.bio}</p>
