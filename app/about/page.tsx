@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { deliveryPromise, founder, site, timeline } from "@/lib/site";
-import { faqJsonLd, LOGO_URL, pageMetadata, SAME_AS } from "@/lib/seo";
+import { faqJsonLd, FOUNDER_ID, pageMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/pages/Breadcrumbs";
 import { jsonLdScript } from "@/lib/jsonld";
 import { FaqList, ServiceLinks, StepList } from "@/components/pages/blocks";
 import { Container } from "@/components/ui/Container";
@@ -50,14 +51,8 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
   url: `${site.url}/about`,
-  mainEntity: {
-    "@type": "Person",
-    name: founder.name,
-    jobTitle: founder.role,
-    ...(founder.photo ? { image: `${site.url}${founder.photo}` } : {}),
-    worksFor: { "@type": "Organization", name: site.name, url: site.url, logo: LOGO_URL, sameAs: SAME_AS },
-    sameAs: [founder.linkedin],
-  },
+  // The Person itself is defined once in the root layout.
+  mainEntity: { "@id": FOUNDER_ID },
 };
 
 export default function AboutPage() {
@@ -68,6 +63,7 @@ export default function AboutPage() {
 
       <section className="bg-canvas">
         <Container className="grid grid-cols-12 gap-x-6 gap-y-12 pb-[72px] pt-12 lg:pb-28 lg:pt-20">
+          <Breadcrumbs trail={[{ name: "About", path: "/about" }]} className="col-span-12 -mb-8 -mt-4 lg:-mt-10" />
           <div className="col-span-12 lg:col-span-7">
             <SectionLabel number="00">About</SectionLabel>
             <h1 className="display mt-5 text-balance text-[clamp(2.75rem,6vw,5.5rem)] text-ink">

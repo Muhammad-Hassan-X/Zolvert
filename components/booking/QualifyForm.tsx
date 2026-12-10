@@ -118,7 +118,7 @@ export function QualifyForm() {
 
       <div className="col-span-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p id="qualify-note" className="text-[14px] text-muted">
-          Fields marked * are required. We reply within one working day.
+          Fields marked * are required. Our team will contact you soon.
         </p>
         <Button type="submit" size="lg" disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send details"}
