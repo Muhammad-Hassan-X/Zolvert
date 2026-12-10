@@ -30,7 +30,11 @@ export default function ServicesPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(listJsonLd) }} />
-      <PageHero label="Services" title="Lead generation and sales automation, built as one system.">
+      <PageHero
+        label="Services"
+        title="Lead generation and sales automation, built as one system."
+        breadcrumbs={[{ name: "Services", path: "/services" }]}
+      >
         <p className="mt-6 max-w-xl text-[18px] text-body">
           Each service works on its own, but the gains come from connecting them: the lead your
           campaigns capture is answered, qualified and booked without anyone copying it between

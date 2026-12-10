@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { site } from "@/lib/site";
 import { getService, services } from "@/lib/services";
-import { faqJsonLd, LOGO_URL, pageMetadata } from "@/lib/seo";
+import { faqJsonLd, ORG_REF, pageMetadata } from "@/lib/seo";
 import { jsonLdScript } from "@/lib/jsonld";
 import { verified } from "@/content/proof";
 import { Section, SectionLabel } from "@/components/ui/Section";
@@ -42,7 +42,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
     serviceType: service.label,
     description: service.description,
     url,
-    provider: { "@type": "ProfessionalService", name: site.name, url: site.url, logo: LOGO_URL },
+    provider: ORG_REF,
     areaServed: "Worldwide",
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -51,25 +51,18 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
     },
   };
 
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
-      { "@type": "ListItem", position: 2, name: "Services", item: `${site.url}/services` },
-      { "@type": "ListItem", position: 3, name: service.label, item: url },
-    ],
-  };
-
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(serviceJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(faqJsonLd(service.faqs)) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbJsonLd) }} />
 
       <PageHero
         label="Services"
         title={service.h1}
+        breadcrumbs={[
+          { name: "Services", path: "/services" },
+          { name: service.label, path: `/services/${service.slug}` },
+        ]}
         aside={
           <div data-active="true">
             <PillarDiagram kind={service.diagram} title={`${service.label}: how it connects`} />

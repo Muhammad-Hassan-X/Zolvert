@@ -68,3 +68,28 @@ export function faqJsonLd(faqs: readonly { q: string; a: string }[]) {
     })),
   };
 }
+
+/** Stable JSON-LD ids, so every page can point at the same organisation and website. */
+export const ORG_ID = `${site.url}/#organization`;
+export const WEBSITE_ID = `${site.url}/#website`;
+export const FOUNDER_ID = `${site.url}/about#founder`;
+
+/** Reference to the organisation defined once in the root layout. */
+export const ORG_REF = { "@id": ORG_ID } as const;
+
+export type Crumb = { name: string; path: string };
+
+/** BreadcrumbList JSON-LD. Pass the trail after "Home"; Home is added first. */
+export function breadcrumbJsonLd(trail: readonly Crumb[]) {
+  const all = [{ name: "Home", path: "/" }, ...trail];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: all.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: c.path === "/" ? `${site.url}/` : `${site.url}${c.path}`,
+    })),
+  };
+}

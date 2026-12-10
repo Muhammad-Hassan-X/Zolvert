@@ -9,6 +9,9 @@ const CAL_LINK = "zolvert/meet-the-founder";
 // Keep in sync with site.bookingUrl.
 const BOOKING_URL = site.bookingUrl;
 const FALLBACK_AFTER_MS = 4000;
+// Start loading Cal.com this far before the calendar scrolls into view, so it is usually
+// ready by the time it is seen without costing visitors who never scroll that far.
+const PRELOAD_MARGIN = "800px 0px";
 
 type Status = "loading" | "ready" | "slow" | "failed";
 
@@ -18,11 +21,31 @@ let mountCount = 0;
 
 export function BookingEmbed() {
   const containerRef = useRef<HTMLDivElement>(null);
+  // The outer box has a fixed min-height, so it can be observed before Cal.com fills it.
+  const boxRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<Status>("loading");
+  const [near, setNear] = useState(false);
+
+  // Wait until the calendar is close to the viewport before downloading Cal.com.
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: PRELOAD_MARGIN },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
 
   useEffect(() => {
     const el = containerRef.current;
-    if (!el) return;
+    if (!el || !near) return;
 
     let cancelled = false;
     const namespace = `meet-the-founder-${++mountCount}`;
@@ -68,12 +91,12 @@ export function BookingEmbed() {
       window.clearTimeout(timer);
       el.replaceChildren();
     };
-  }, []);
+  }, [near]);
 
   const showFallback = status === "slow" || status === "failed";
 
   return (
-    <div className="relative min-h-[600px]">
+    <div ref={boxRef} className="relative min-h-[600px]">
       {/*
         The Cal.com iframe sizes itself to its content, so the page scrolls normally
         and there is no scroll box inside the scrolling page (important on mobile).

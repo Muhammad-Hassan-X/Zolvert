@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalShell title="Privacy Policy" updated="1 January 2026">
+    <LegalShell title="Privacy Policy" path="/privacy" updated="1 January 2026">
       <LegalSection heading="Who we are">
         <LegalParagraph>
           {site.name} ({site.domain}) builds lead generation, booking, and AI automation systems for

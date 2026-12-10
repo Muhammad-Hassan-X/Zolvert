@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
-import Link from "next/link";
+import { OG_IMAGE, ORG_REF, pageMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/pages/Breadcrumbs";
 import { notFound } from "next/navigation";
 import { site } from "@/lib/site";
 import { verified } from "@/content/proof";
@@ -36,10 +36,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
     "@context": "https://schema.org",
     "@type": "Article",
     headline: `${study.company}: ${study.metricValue} ${study.metricLabel}`,
+    description: study.problem,
     about: study.industry,
     url: `${site.url}/case-studies/${study.slug}`,
-    author: { "@type": "Organization", name: site.name, url: site.url },
-    publisher: { "@type": "Organization", name: site.name, url: site.url },
+    mainEntityOfPage: `${site.url}/case-studies/${study.slug}`,
+    image: `${site.url}${OG_IMAGE.url}`,
+    inLanguage: "en",
+    // No publish date is stored for case studies, so none is claimed here.
+    author: ORG_REF,
+    publisher: ORG_REF,
   };
 
   return (
@@ -47,12 +52,14 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
       <section className="bg-canvas">
         <Container className="pb-[72px] pt-12 lg:pb-24 lg:pt-20">
-          <p className="font-mono text-[13px] uppercase tracking-[0.08em] text-muted">
-            <Link href="/case-studies" className="inline-flex min-h-11 items-center text-ink underline-offset-4 hover:underline">
-              Case studies
-            </Link>{" "}
-            / {study.industry}
-          </p>
+          <Breadcrumbs
+            trail={[
+              { name: "Case studies", path: "/case-studies" },
+              { name: study.company, path: `/case-studies/${study.slug}` },
+            ]}
+            className="-mt-4 lg:-mt-10"
+          />
+          <p className="mt-2 font-mono text-[13px] uppercase tracking-[0.08em] text-muted">{study.industry}</p>
           <h1 className="display mt-4 text-[clamp(2.75rem,6vw,5.5rem)] text-ink">{study.company}</h1>
           <dl className="mt-12 grid grid-cols-2 gap-x-6 border-t border-ink">
             {study.metrics.map((m) => (

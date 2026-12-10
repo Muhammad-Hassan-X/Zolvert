@@ -3,22 +3,30 @@ import { services } from "@/lib/services";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/icons";
+import type { Crumb } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/pages/Breadcrumbs";
 
-/** Top of an inner page: label, the page's single H1, intro copy and an optional aside. */
+/**
+ * Top of an inner page: breadcrumbs, label, the page's single H1, intro copy and an
+ * optional aside. `breadcrumbs` is the trail after Home, ending with this page.
+ */
 export function PageHero({
   label,
   title,
   children,
   aside,
+  breadcrumbs,
 }: {
   label: string;
   title: string;
   children?: ReactNode;
   aside?: ReactNode;
+  breadcrumbs?: readonly Crumb[];
 }) {
   return (
     <section className="bg-canvas">
       <Container className="grid grid-cols-12 gap-x-6 gap-y-12 pb-[72px] pt-12 lg:pb-28 lg:pt-20">
+        {breadcrumbs ? <Breadcrumbs trail={breadcrumbs} className="col-span-12 -mb-8 -mt-4 lg:-mt-10" /> : null}
         <div className="col-span-12 lg:col-span-7">
           <SectionLabel number="00">{label}</SectionLabel>
           <h1 className="display mt-5 text-balance text-[clamp(2.5rem,5.5vw,5rem)] text-ink">{title}</h1>

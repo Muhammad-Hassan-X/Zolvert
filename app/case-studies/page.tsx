@@ -5,6 +5,7 @@ import { verified } from "@/content/proof";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/Section";
 import { Icon } from "@/components/ui/icons";
+import { Breadcrumbs } from "@/components/pages/Breadcrumbs";
 
 export const metadata: Metadata = pageMetadata({
   path: "/case-studies",
@@ -17,6 +18,7 @@ export default function CaseStudiesPage() {
   return (
     <section className="bg-canvas">
       <Container className="pb-[72px] pt-12 lg:pb-28 lg:pt-20">
+        <Breadcrumbs trail={[{ name: "Case studies", path: "/case-studies" }]} className="-mt-4 mb-4 lg:-mt-10" />
         <SectionLabel number="00">Case studies</SectionLabel>
         <h1 className="display mt-5 max-w-4xl text-balance text-[clamp(2.75rem,6vw,5.5rem)] text-ink">
           Systems we&apos;ve built, and what they changed.

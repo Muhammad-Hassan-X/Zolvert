@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { site, social } from "@/lib/site";
-import { faqJsonLd, LOGO_URL, pageMetadata, SAME_AS } from "@/lib/seo";
+import { faqJsonLd, ORG_REF, pageMetadata } from "@/lib/seo";
 import { jsonLdScript } from "@/lib/jsonld";
 import type { IconName } from "@/components/ui/icons";
 import { Icon } from "@/components/ui/icons";
@@ -54,20 +54,8 @@ const contactJsonLd = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
   url: `${site.url}/contact`,
-  mainEntity: {
-    "@type": "ProfessionalService",
-    name: site.name,
-    url: site.url,
-    logo: LOGO_URL,
-    email: site.email,
-    sameAs: SAME_AS,
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "sales",
-      email: site.email,
-      url: site.bookingUrl,
-    },
-  },
+  // Name, email, socials and contact point live on the Organization in the root layout.
+  mainEntity: ORG_REF,
 };
 
 export default function ContactPage() {
@@ -76,7 +64,7 @@ export default function ContactPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(contactJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(faqJsonLd(faqs)) }} />
 
-      <PageHero label="Contact" title="Talk to Zolvert.">
+      <PageHero label="Contact" title="Talk to Zolvert." breadcrumbs={[{ name: "Contact", path: "/contact" }]}>
         <p className="mt-6 max-w-xl text-[18px] text-body">
           Questions about lead generation, outreach, AI automation or your CRM? Email us or book a
           call with the founder. Every enquiry is answered by a person, not a ticket queue.
