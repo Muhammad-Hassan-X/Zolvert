@@ -266,6 +266,26 @@ export const packages: Package[] = [
   },
 ];
 
+/** "Why Zolvert" rows. Only claims the site already makes elsewhere (pricing, FAQ, hero). */
+export const whyZolvert = [
+  {
+    title: "One team for the whole path",
+    body: "Ads, AI follow-up, booking and CRM are built together, so a lead is never left waiting in a gap between tools and every step is measured.",
+  },
+  {
+    title: "You own everything",
+    body: "Accounts, campaigns and automations live under your business. You get a documented system and the training to run it yourself.",
+  },
+  {
+    title: "Live in weeks, not quarters",
+    body: "First campaigns go live 2–3 weeks after kickoff, with lead scoring and booking switched on from day one.",
+  },
+  {
+    title: "No lock-in, no markup",
+    body: "Month-to-month after setup with 30 days' notice. Your ad budget goes straight to the platforms, never through us.",
+  },
+] as const;
+
 export const faqs = [
   {
     q: "How fast will we see results?",

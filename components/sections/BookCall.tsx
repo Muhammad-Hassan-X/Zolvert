@@ -16,7 +16,7 @@ export function BookCall() {
     <Section id="book-a-call" tone="white" aria-labelledby="book-title">
       <div className="grid grid-cols-12 gap-x-6 gap-y-12">
         <div className="col-span-12 lg:col-span-4">
-          <SectionLabel number="08">Book a call</SectionLabel>
+          <SectionLabel number="09">Book a call</SectionLabel>
           <Reveal mode="words" as="h2" id="book-title" className="display mt-5 text-balance text-[2.25rem] text-ink sm:text-5xl">
             <Words text="Take 30 minutes with the founder." />
           </Reveal>

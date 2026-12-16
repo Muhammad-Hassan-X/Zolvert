@@ -2,6 +2,7 @@ import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Container } from "@/components/ui/Container";
 import { Reveal, Words } from "@/components/ui/Reveal";
+import { Scramble } from "@/components/ui/Scramble";
 
 type Tone = "paper" | "white" | "system";
 
@@ -51,7 +52,7 @@ export function SectionLabel({
       <span className={tone === "system" ? "text-on-system" : "text-ink"}>{number}</span>
       <span aria-hidden="true"> / </span>
       <span className="sr-only"> — </span>
-      {children}
+      {typeof children === "string" ? <Scramble text={children} /> : children}
     </p>
   );
 }

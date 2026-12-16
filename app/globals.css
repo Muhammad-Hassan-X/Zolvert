@@ -248,6 +248,65 @@
   }
 }
 
+/* Timeline step markers fill in as the line reaches them (HowItWorks). */
+.step-marker {
+  transition:
+    background-color 400ms var(--ease-brand),
+    transform 400ms var(--ease-brand);
+  transition-delay: calc(var(--step-i, 0) * 140ms);
+}
+
+[data-motion="on"] [data-reached] > .step-marker {
+  background-color: var(--color-ink);
+  transform: scale(1.15);
+}
+
+/* Odometer stats (Results). The 0–9 strip is CSS-only so the HTML keeps the plain value. */
+.odo-col {
+  position: relative;
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  vertical-align: top;
+  line-height: 1;
+}
+
+.odo-col::before {
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+  position: absolute;
+  inset: 0 0 auto 0;
+  white-space: pre;
+  text-align: center;
+  transform: translateY(calc(var(--d) * -1em));
+}
+
+.odo-digit {
+  visibility: hidden;
+}
+
+[data-motion="on"] .odo[data-odo="armed"] .odo-col::before {
+  transform: translateY(0);
+}
+
+[data-motion="on"] .odo[data-odo="rolling"] .odo-col::before {
+  transition: transform 1500ms var(--ease-brand);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+
+/* Rule that draws across above each "Why Zolvert" row. */
+.draw-rule {
+  transform-origin: left center;
+}
+
+[data-motion="on"] [data-reveal]:not([data-revealed]) .draw-rule {
+  transform: scaleX(0);
+}
+
+[data-motion="on"] [data-reveal] .draw-rule {
+  transition: transform 900ms var(--ease-brand);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
 /* Live-data pulse for signal dots. */
 @keyframes signal-pulse {
   0%,

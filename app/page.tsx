@@ -9,6 +9,7 @@ import { Services } from "@/components/sections/Services";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Capabilities } from "@/components/sections/Capabilities";
 import { Results } from "@/components/sections/Results";
+import { WhyZolvert } from "@/components/sections/WhyZolvert";
 import { Packages } from "@/components/sections/Packages";
 import { FAQ } from "@/components/sections/FAQ";
 import { BookCall } from "@/components/sections/BookCall";
@@ -35,6 +36,7 @@ export default function HomePage() {
       <HowItWorks />
       <Capabilities />
       <Results />
+      <WhyZolvert />
       <Packages />
       <FAQ />
       <BookCall />

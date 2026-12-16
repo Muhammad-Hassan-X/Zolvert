@@ -58,10 +58,23 @@ export function PillarExplorer({ pillars }: { pillars: Pillar[] }) {
               data-pillar={i}
               onMouseEnter={() => setActive(i)}
               onFocusCapture={() => setActive(i)}
-              className="border-b border-hairline"
+              className="relative border-b border-hairline"
             >
-              <article className="grid grid-cols-12 gap-x-6 gap-y-4 py-8 lg:py-10">
-                <p className="col-span-12 font-mono text-[13px] text-muted sm:col-span-2">
+              {/* Desktop: a rail grows beside the service that is in focus. */}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "absolute bottom-0 left-0 top-0 hidden w-[2px] origin-top bg-ink transition-transform duration-500 ease-brand lg:block",
+                  active === i ? "scale-y-100" : "scale-y-0"
+                )}
+              />
+              <article className="grid grid-cols-12 gap-x-6 gap-y-4 py-8 lg:py-10 lg:pl-6">
+                <p
+                  className={cn(
+                    "col-span-12 font-mono text-[13px] transition-colors duration-300 sm:col-span-2",
+                    active === i ? "text-ink" : "text-muted"
+                  )}
+                >
                   0{i + 1}
                 </p>
                 <div className="col-span-12 sm:col-span-10">
@@ -114,14 +127,34 @@ export function PillarExplorer({ pillars }: { pillars: Pillar[] }) {
       {/* Desktop: one sticky diagram that follows the active pillar. */}
       <div className="hidden lg:col-span-4 lg:col-start-9 lg:block" aria-hidden="true">
         <div className="sticky top-28">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-muted">
+              <span className="display text-[44px] leading-none tracking-normal text-ink tabular-nums">
+                0{active + 1}
+              </span>
+              <span className="ml-2">/ 0{pillars.length}</span>
+            </p>
+          </div>
+          <div className="mb-6 flex gap-1.5">
+            {pillars.map((pillar, i) => (
+              <span key={pillar.slug} className="relative h-[2px] flex-1 overflow-hidden bg-hairline">
+                <span
+                  className={cn(
+                    "absolute inset-0 origin-left bg-ink transition-transform duration-500 ease-brand",
+                    i <= active ? "scale-x-100" : "scale-x-0"
+                  )}
+                />
+              </span>
+            ))}
+          </div>
           <div className="relative aspect-[4/3]">
             {pillars.map((pillar, i) => (
               <div
                 key={pillar.slug}
                 data-active={drawn && active === i ? "true" : "false"}
                 className={cn(
-                  "absolute inset-0 transition-opacity duration-300 ease-brand",
-                  active === i ? "opacity-100" : "opacity-0"
+                  "absolute inset-0 transition-[opacity,transform] duration-500 ease-brand",
+                  active === i ? "translate-y-0 opacity-100" : i < active ? "-translate-y-3 opacity-0" : "translate-y-3 opacity-0"
                 )}
               >
                 <PillarDiagram kind={pillar.diagram} title={pillar.name} />
