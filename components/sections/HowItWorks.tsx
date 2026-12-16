@@ -2,12 +2,13 @@ import { deliveryPromise, timeline } from "@/lib/site";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { TimelineProgress } from "@/components/ui/TimelineProgress";
+import { StepMarker } from "@/components/ui/StepMarker";
 
 export function HowItWorks() {
   return (
     <Section id="how-it-works" tone="paper">
       <SectionHeader
-        number="03"
+        number="04"
         label="Process"
         title="From kickoff to booked calls in three weeks."
         intro={
@@ -28,10 +29,7 @@ export function HowItWorks() {
         <ol className="grid gap-12 lg:grid-cols-4 lg:gap-8">
           {timeline.map((step, i) => (
             <li key={step.title} className="relative pl-10 lg:pl-0 lg:pt-12">
-              <span
-                aria-hidden="true"
-                className="absolute left-0 top-0 h-[15px] w-[15px] border border-ink bg-canvas lg:top-0"
-              />
+              <StepMarker index={i} />
               <Reveal index={i}>
                 <p className="font-mono text-[13px] uppercase tracking-[0.08em] text-muted">{step.when}</p>
                 <h3 className="display mt-2 text-[28px] text-ink">{step.title}</h3>

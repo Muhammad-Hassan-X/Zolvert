@@ -6,9 +6,11 @@ import { Hero } from "@/components/sections/Hero";
 import { CredibilityStrip } from "@/components/sections/CredibilityStrip";
 import { Founder } from "@/components/sections/Founder";
 import { Services } from "@/components/sections/Services";
+import { WhoWeWorkWith } from "@/components/sections/WhoWeWorkWith";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Capabilities } from "@/components/sections/Capabilities";
 import { Results } from "@/components/sections/Results";
+import { WhyZolvert } from "@/components/sections/WhyZolvert";
 import { Packages } from "@/components/sections/Packages";
 import { FAQ } from "@/components/sections/FAQ";
 import { BookCall } from "@/components/sections/BookCall";
@@ -32,9 +34,11 @@ export default function HomePage() {
       <CredibilityStrip />
       <Founder />
       <Services />
+      <WhoWeWorkWith />
       <HowItWorks />
       <Capabilities />
       <Results />
+      <WhyZolvert />
       <Packages />
       <FAQ />
       <BookCall />
