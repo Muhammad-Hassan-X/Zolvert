@@ -7,7 +7,7 @@ export function WhyZolvert() {
   return (
     <Section id="why-zolvert" tone="white">
       <SectionHeader
-        number="06"
+        number="07"
         label="Why Zolvert"
         title="Built to keep working after we hand it over."
         intro={

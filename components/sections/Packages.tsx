@@ -8,7 +8,7 @@ export function Packages() {
   return (
     <Section id="packages" tone="white">
       <SectionHeader
-        number="07"
+        number="08"
         label="Pricing"
         title="Start small, or have the whole system built."
         intro={

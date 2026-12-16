@@ -9,7 +9,7 @@ export function FAQ() {
       <div className="grid grid-cols-12 gap-x-6 gap-y-10">
         <div className="col-span-12 lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <SectionLabel number="08">FAQ</SectionLabel>
+            <SectionLabel number="09">FAQ</SectionLabel>
             <Reveal mode="words" as="h2" className="display mt-5 text-balance text-[2.25rem] text-ink sm:text-5xl">
               <Words text="Questions before you book." />
             </Reveal>

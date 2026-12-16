@@ -4,6 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Odometer } from "@/components/ui/Odometer";
 import { TestimonialSlider } from "@/components/results/TestimonialSlider";
 import { CaseStudyDrawer } from "@/components/results/CaseStudyDrawer";
+import { Carousel } from "@/components/ui/Carousel";
 
 /** Results, case studies and testimonials in one section. Only verified proof renders. */
 export function Results() {
@@ -13,7 +14,7 @@ export function Results() {
   return (
     <Section id="results" tone="paper">
       <SectionHeader
-        number="05"
+        number="06"
         label="Results"
         title="What changes when the system is running."
         intro={<p>Averages across active client accounts, followed by two of the systems behind them.</p>}
@@ -39,11 +40,13 @@ export function Results() {
       {caseStudies.length > 0 ? (
         <div className="mt-20 lg:mt-28">
           <h3 className="font-mono text-[13px] uppercase tracking-[0.08em] text-muted">Case studies</h3>
-          <div className="mt-4 border-t border-ink">
-            {caseStudies.map((study, i) => (
-              <CaseStudyDrawer key={study.slug} study={study} index={i} />
-            ))}
-          </div>
+          <Reveal>
+            <Carousel label="Case studies" className="mt-6" itemClassName="w-[88%] sm:w-[70%] lg:w-[58%]">
+              {caseStudies.map((study, i) => (
+                <CaseStudyDrawer key={study.slug} study={study} index={i} total={caseStudies.length} variant="card" />
+              ))}
+            </Carousel>
+          </Reveal>
         </div>
       ) : null}
 

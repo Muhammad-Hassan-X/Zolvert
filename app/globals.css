@@ -307,6 +307,32 @@
   transition-delay: var(--reveal-delay, 0ms);
 }
 
+/* Logo marquee (CredibilityStrip). The copy for the loop is added by JS. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-fade {
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+[data-motion="on"] .marquee:has(.marquee-track[data-running]) {
+  overflow: hidden;
+}
+
+[data-motion="on"] .marquee-track[data-running] {
+  animation: marquee 32s linear infinite;
+}
+
+[data-motion="on"] .marquee:hover .marquee-track[data-running] {
+  animation-play-state: paused;
+}
+
 /* Live-data pulse for signal dots. */
 @keyframes signal-pulse {
   0%,

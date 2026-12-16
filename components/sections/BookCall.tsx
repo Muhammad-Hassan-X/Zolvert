@@ -16,7 +16,7 @@ export function BookCall() {
     <Section id="book-a-call" tone="white" aria-labelledby="book-title">
       <div className="grid grid-cols-12 gap-x-6 gap-y-12">
         <div className="col-span-12 lg:col-span-4">
-          <SectionLabel number="09">Book a call</SectionLabel>
+          <SectionLabel number="10">Book a call</SectionLabel>
           <Reveal mode="words" as="h2" id="book-title" className="display mt-5 text-balance text-[2.25rem] text-ink sm:text-5xl">
             <Words text="Take 30 minutes with the founder." />
           </Reveal>
@@ -55,14 +55,14 @@ export function BookCall() {
       </div>
 
       <div id="qualify" className="mt-24 grid grid-cols-12 gap-x-6 gap-y-8 border-t border-ink pt-12 lg:mt-32">
-        <div className="col-span-12 lg:col-span-4">
-          <h3 className="display text-[30px] text-ink">Prefer to send details first?</h3>
-          <p className="mt-4 text-muted">
+        <div className="col-span-12 grid gap-x-6 gap-y-4 lg:grid-cols-12">
+          <h3 className="display text-[30px] text-ink lg:col-span-5">Prefer to send details first?</h3>
+          <p className="text-muted lg:col-span-6 lg:col-start-7">
             Tell us a little about your company and we&apos;ll come back with whether we can help and
             which package fits, usually within one working day.
           </p>
         </div>
-        <div className="col-span-12 lg:col-span-8">
+        <div className="col-span-12 mt-4">
           <QualifyForm />
         </div>
       </div>

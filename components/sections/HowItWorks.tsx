@@ -8,7 +8,7 @@ export function HowItWorks() {
   return (
     <Section id="how-it-works" tone="paper">
       <SectionHeader
-        number="03"
+        number="04"
         label="Process"
         title="From kickoff to booked calls in three weeks."
         intro={

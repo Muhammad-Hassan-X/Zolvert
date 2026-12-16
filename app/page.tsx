@@ -6,6 +6,7 @@ import { Hero } from "@/components/sections/Hero";
 import { CredibilityStrip } from "@/components/sections/CredibilityStrip";
 import { Founder } from "@/components/sections/Founder";
 import { Services } from "@/components/sections/Services";
+import { WhoWeWorkWith } from "@/components/sections/WhoWeWorkWith";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Capabilities } from "@/components/sections/Capabilities";
 import { Results } from "@/components/sections/Results";
@@ -33,6 +34,7 @@ export default function HomePage() {
       <CredibilityStrip />
       <Founder />
       <Services />
+      <WhoWeWorkWith />
       <HowItWorks />
       <Capabilities />
       <Results />

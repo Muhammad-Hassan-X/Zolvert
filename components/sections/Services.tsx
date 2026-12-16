@@ -1,6 +1,6 @@
 import { pillars } from "@/lib/site";
 import { Section, SectionHeader } from "@/components/ui/Section";
-import { PillarExplorer } from "@/components/services/PillarExplorer";
+import { PillarStack } from "@/components/services/PillarStack";
 
 export function Services() {
   return (
@@ -16,7 +16,7 @@ export function Services() {
           </p>
         }
       />
-      <PillarExplorer pillars={pillars} />
+      <PillarStack pillars={pillars} />
     </Section>
   );
 }

@@ -8,7 +8,7 @@ export function Capabilities() {
     <Section id="capabilities" tone="system">
       <SectionHeader
         tone="system"
-        number="04"
+        number="05"
         label="Systems"
         title="The work that happens while you sell."
         intro={

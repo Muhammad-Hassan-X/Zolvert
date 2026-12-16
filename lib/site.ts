@@ -131,6 +131,42 @@ export const pillars: Pillar[] = [
   },
 ];
 
+/** "Who we work with" cards. Problems are typical situations, not client claims. */
+export const audiences = [
+  {
+    name: "B2B SaaS",
+    examples: "Sales-led software, from seed to Series B",
+    problem: "Demos depend on outbound that runs hot and cold, so pipeline is hard to forecast.",
+    build: "One offer, outbound sequences to target accounts and demo booking straight into your reps' calendars.",
+    href: "/services/cold-email-outreach",
+    linkLabel: "Cold email outreach",
+  },
+  {
+    name: "Consulting firms",
+    examples: "Strategy, operations and specialist advisory",
+    problem: "High-value enquiries wait hours or days for a reply, and partners spend time on poor fits.",
+    build: "AI qualification and follow-up within minutes, with only qualified buyers reaching a partner's calendar.",
+    href: "/services/ai-automation",
+    linkLabel: "AI automation",
+  },
+  {
+    name: "Professional services",
+    examples: "Accounting, legal, finance and IT services",
+    problem: "Growth relies on referrals, and there is no channel you can turn up when you need more work.",
+    build: "Meta Ads lead generation with a landing page and lead form built around one clear offer.",
+    href: "/services/meta-ads-lead-generation",
+    linkLabel: "Meta ads lead generation",
+  },
+  {
+    name: "Agencies and studios",
+    examples: "Marketing, design and development partners",
+    problem: "Leads arrive from five places and live in inboxes and spreadsheets instead of one pipeline.",
+    build: "A CRM in HubSpot, Salesforce or GoHighLevel with stages, tasks and reporting that update themselves.",
+    href: "/services/crm-gohighlevel-setup",
+    linkLabel: "CRM and GoHighLevel setup",
+  },
+] as const;
+
 export const timeline = [
   {
     when: "Week 1",

@@ -9,7 +9,18 @@ import { Icon } from "@/components/ui/icons";
  * restored by the browser; Esc closes). Right-hand drawer on desktop,
  * bottom sheet on mobile.
  */
-export function CaseStudyDrawer({ study, index }: { study: CaseStudy; index: number }) {
+export function CaseStudyDrawer({
+  study,
+  index,
+  total,
+  variant = "row",
+}: {
+  study: CaseStudy;
+  index: number;
+  total?: number;
+  /** "row": list row. "card": large carousel card. */
+  variant?: "row" | "card";
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = `case-${study.slug}-title`;
 
@@ -18,26 +29,55 @@ export function CaseStudyDrawer({ study, index }: { study: CaseStudy; index: num
 
   return (
     <>
-      <button
-        type="button"
-        onClick={open}
-        aria-haspopup="dialog"
-        className="group grid w-full grid-cols-12 items-baseline gap-x-6 gap-y-2 border-b border-hairline py-7 text-left transition-colors duration-150 hover:bg-surface/60 lg:py-8"
-      >
-        <span className="col-span-12 font-mono text-[13px] text-muted sm:col-span-1">0{index + 1}</span>
-        <span className="col-span-12 sm:col-span-4">
-          <span className="display block text-[26px] text-ink">{study.company}</span>
-          <span className="mt-1 block text-[14px] text-muted">{study.industry}</span>
-        </span>
-        <span className="col-span-12 sm:col-span-5">
-          <span className="display block text-[34px] text-ink">{study.metricValue}</span>
-          <span className="block text-[15px] text-body">{study.metricLabel}</span>
-        </span>
-        <span className="col-span-12 inline-flex min-h-11 items-center gap-2 text-[15px] text-ink sm:col-span-2 sm:justify-end">
-          <span className="underline-offset-4 group-hover:underline">Read the case</span>
-          <Icon name="arrow-right" className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
-        </span>
-      </button>
+      {variant === "card" ? (
+        <button
+          type="button"
+          onClick={open}
+          aria-haspopup="dialog"
+          className="group flex h-full w-full flex-col rounded-base border border-hairline-strong bg-surface p-6 text-left transition-colors duration-150 hover:border-ink lg:min-h-[420px] lg:p-10"
+        >
+          <span className="flex w-full items-center justify-between font-mono text-[12px] uppercase tracking-[0.08em] text-muted">
+            <span>{study.industry}</span>
+            <span>
+              0{index + 1}
+              {total ? ` / 0${total}` : ""}
+            </span>
+          </span>
+          <span className="display mt-10 block text-[clamp(3.5rem,8vw,6.5rem)] leading-none text-ink">
+            {study.metricValue}
+          </span>
+          <span className="mt-3 block text-[17px] text-body">{study.metricLabel}</span>
+          <span className="mt-8 block max-w-md text-[15px] text-muted">{study.problem}</span>
+          <span className="mt-auto flex w-full items-end justify-between gap-4 pt-10">
+            <span className="display text-[28px] text-ink">{study.company}</span>
+            <span className="inline-flex min-h-11 items-center gap-2 text-[15px] text-ink">
+              <span className="underline-offset-4 group-hover:underline">Read the case</span>
+              <Icon name="arrow-right" className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+            </span>
+          </span>
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={open}
+          aria-haspopup="dialog"
+          className="group grid w-full grid-cols-12 items-baseline gap-x-6 gap-y-2 border-b border-hairline py-7 text-left transition-colors duration-150 hover:bg-surface/60 lg:py-8"
+        >
+          <span className="col-span-12 font-mono text-[13px] text-muted sm:col-span-1">0{index + 1}</span>
+          <span className="col-span-12 sm:col-span-4">
+            <span className="display block text-[26px] text-ink">{study.company}</span>
+            <span className="mt-1 block text-[14px] text-muted">{study.industry}</span>
+          </span>
+          <span className="col-span-12 sm:col-span-5">
+            <span className="display block text-[34px] text-ink">{study.metricValue}</span>
+            <span className="block text-[15px] text-body">{study.metricLabel}</span>
+          </span>
+          <span className="col-span-12 inline-flex min-h-11 items-center gap-2 text-[15px] text-ink sm:col-span-2 sm:justify-end">
+            <span className="underline-offset-4 group-hover:underline">Read the case</span>
+            <Icon name="arrow-right" className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+          </span>
+        </button>
+      )}
 
       <dialog
         ref={dialogRef}
